@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yuanshou Digital | Shenzhen 3C Supplier</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Roboto, sans-serif;
+        }
+        body {
+            background: #0b1020;
+            background-image: 
+                linear-gradient(rgba(20, 80, 150, 0.12) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(20, 80, 150, 0.12) 1px, transparent 1px);
+            background-size: 32px 32px;
+            color: #e4edf8;
+            min-height: 100vh;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 5%;
+            border-bottom: 1px solid rgba(50, 140, 220, 0.2);
+            gap: clamp(12px, 2vw, 28px);
+        }
+        .logo {
+            font-size: 22px;
+            color: #48c8ff;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+        nav {
+            flex: 1 1 auto;
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+            gap: clamp(12px, 2.5vw, 48px);
+            min-width: 0;
+        }
+        nav a {
+            color: #b8d4f0;
+            text-decoration: none;
+            font-size: 16px;
+            white-space: nowrap;
+        }
+        nav a:hover {
+            color: #48c8ff;
+        }
+        .lang-btn {
+            border: 1px solid #48c8ff;
+            color: #48c8ff;
+            padding: 6px 12px;
+            border-radius: 6px;
+            background: transparent;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .container {
+            padding: 60px 5%;
+            text-align: center;
+        }
+        h1 {
+            font-size: clamp(28px, 5vw, 42px);
+            color: #48c8ff;
+            margin-bottom: 16px;
+        }
+        .desc {
+            max-width: 720px;
+            margin: 0 auto 30px;
+            color: #b8d4f0;
+            font-size: clamp(14px, 2vw, 17px);
+            line-height: 1.6;
+        }
+        .btn-primary {
+            background: linear-gradient(90deg, #1890d8, #48c8ff);
+            color: #081424;
+            border: none;
+            padding: 12px 26px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .cards-wrap {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 60px;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .card {
+            background: rgba(25, 50, 90, 0.35);
+            border: 1px solid rgba(72, 200, 255, 0.22);
+            border-radius: 12px;
+            padding: 24px 20px;
+            text-align: left;
+        }
+        .card h3 {
+            color: #48c8ff;
+            margin-bottom: 12px;
+            font-size: 18px;
+        }
+        .card p {
+            color: #b8d4f0;
+            line-height: 1.55;
+            font-size: 15px;
+        }
+        footer {
+            text-align: center;
+            padding: 30px 5%;
+            color: #6898c8;
+            font-size: 14px;
+        }
+        @media (max-width: 768px) {
+            header {
+                flex-wrap: wrap;
+                padding: 14px 4%;
+            }
+            .lang-btn {
+                margin-left: auto;
+            }
+            nav {
+                order: 3;
+                flex-basis: 100%;
+                justify-content: space-between;
+                gap: 10px;
+                overflow-x: auto;
+                padding-bottom: 4px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">Yuanshou Digital</div>
+        <nav>
+            <a href="index.html">首页</a>
+            <a href="products.html">产品</a>
+            <a href="about.html">关于我们</a>
+            <a href="contact.html">联系我们</a>
+        </nav>
+        <button class="lang-btn">EN</button>
+    </header>
+    <div class="container">
+        <h1>深圳 3C 智能配件供应商</h1>
+        <p class="desc">供应AI智能眼镜、手机壳、电脑配件、外设与游戏配件，依托深圳成熟供应链，支持小单试单与新品开发。</p>
+        <a href="products.html" class="btn-primary">浏览产品</a>
+
+        <div class="cards-wrap">
+            <div class="card">
+                <h3>深圳产业集群</h3>
+                <p>完整3C供应链资源，打样快、新品迭代效率高。</p>
+            </div>
+            <div class="card">
+                <h3>灵活订单模式</h3>
+                <p>支持小批量试单、产品组合，建立信任后可稳定大批量供货。</p>
+            </div>
+            <div class="card">
+                <h3>丰富产品品类</h3>
+                <p>AI智能眼镜、手机平板保护壳、MacBook配件、键鼠、游戏手柄。</p>
+            </div>
+        </div>
+    </div>
+    <footer>
+        Shenzhen Yuanshou Digital Co., Ltd. | Shenzhen, China
+    </footer>
+</body>
+</html>
+

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products | Yuanshou Digital</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Roboto, sans-serif;
+        }
+        body {
+            background: #0b1020;
+            background-image:
+                linear-gradient(rgba(20, 80, 150, 0.12) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(20, 80, 150, 0.12) 1px, transparent 1px);
+            background-size: 32px 32px;
+            color: #e4edf8;
+            min-height: 100vh;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 5%;
+            border-bottom: 1px solid rgba(50, 140, 220, 0.2);
+            gap: clamp(12px, 2vw, 28px);
+        }
+        .logo {
+            font-size: 22px;
+            color: #48c8ff;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+        nav {
+            flex: 1 1 auto;
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+            gap: clamp(12px, 2.5vw, 48px);
+            min-width: 0;
+        }
+        nav a {
+            color: #b8d4f0;
+            text-decoration: none;
+            font-size: 16px;
+            white-space: nowrap;
+        }
+        nav a:hover {
+            color: #48c8ff;
+        }
+        .lang-btn {
+            border: 1px solid #48c8ff;
+            color: #48c8ff;
+            padding: 6px 12px;
+            border-radius: 6px;
+            background: transparent;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .container {
+            padding: 60px 5%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        h1 {
+            font-size: clamp(26px, 4vw, 38px);
+            color: #48c8ff;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+        .product-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+        .product-card {
+            background: rgba(25, 50, 90, 0.35);
+            border: 1px solid rgba(72, 200, 255, 0.22);
+            border-radius: 12px;
+            padding: 22px 18px;
+        }
+        .product-card h3 {
+            color: #48c8ff;
+            margin-bottom: 10px;
+        }
+        .product-card p {
+            color: #b8d4f0;
+            line-height: 1.55;
+            font-size: 15px;
+        }
+        footer {
+            text-align: center;
+            padding: 30px 5%;
+            color: #6898c8;
+            font-size: 14px;
+        }
+        @media (max-width: 768px) {
+            header {
+                flex-wrap: wrap;
+                padding: 14px 4%;
+            }
+            .lang-btn {
+                margin-left: auto;
+            }
+            nav {
+                order: 3;
+                flex-basis: 100%;
+                justify-content: space-between;
+                gap: 10px;
+                overflow-x: auto;
+                padding-bottom: 4px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">Yuanshou Digital</div>
+        <nav>
+            <a href="index.html">首页</a>
+            <a href="products.html">产品</a>
+            <a href="about.html">关于我们</a>
+            <a href="contact.html">联系我们</a>
+        </nav>
+        <button class="lang-btn">EN</button>
+    </header>
+    <div class="container">
+        <h1>Our Products</h1>
+        <div class="product-list">
+            <div class="product-card">
+                <h3>Smart Glasses</h3>
+                <p>AI smart glasses, translation & recording function.</p>
+            </div>
+            <div class="product-card">
+                <h3>Phone & Tablet Cases</h3>
+                <p>Protective cases for iPhone, Samsung, Google and other brands.</p>
+            </div>
+            <div class="product-card">
+                <h3>Keyboard & Mouse</h3>
+                <p>Wireless keyboard, mouse and computer accessories.</p>
+            </div>
+            <div class="product-card">
+                <h3>Game Controllers</h3>
+                <p>Gamepad and peripheral accessories.</p>
+            </div>
+        </div>
+    </div>
+    <footer>
+        Shenzhen Yuanshou Digital Co., Ltd. | Shenzhen, China
+    </footer>
+</body>
+</html>
