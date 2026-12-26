@@ -572,7 +572,37 @@
         transition-duration: .01ms !important;
       }
     }
-  </style>
+  
+  .card-visual {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border: 1px solid rgba(125, 211, 252, .20);
+    border-radius: 16px;
+    margin-bottom: 18px;
+    background: #071427;
+    box-shadow: inset 0 0 32px rgba(14, 165, 233, .10);
+  }
+  .card-visual svg { display: block; width: 100%; height: 100%; }
+  .card-list { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 9px; }
+  .card-list li {
+    position: relative;
+    padding-left: 20px;
+    color: var(--muted);
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+  .card-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: .62em;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #67e8f9, #a78bfa);
+    box-shadow: 0 0 10px rgba(103, 232, 249, .8);
+  }
+</style>
 <style>
   .simple-hero { padding: clamp(58px, 9vw, 92px) 0 56px; text-align: center; }
   .simple-hero .eyebrow { margin-left:auto; margin-right:auto; }
@@ -620,25 +650,127 @@
       <div class="container">
         <div class="feature-grid">
           <article class="card">
-            <div class="number">01</div>
-            <h3 data-i18n="card1_title">深圳产业集群</h3>
-            <p data-i18n="card1_desc">完整3C供应链资源，打样快、新品迭代效率高。</p>
-          </article>
-          <article class="card">
-            <div class="number">02</div>
-            <h3 data-i18n="card2_title">灵活订单模式</h3>
-            <p data-i18n="card2_desc">支持小批量试单、产品组合，建立信任后可稳定大批量供货。</p>
-          </article>
-          <article class="card">
-            <div class="number">03</div>
-            <h3 data-i18n="card3_title">丰富产品品类</h3>
-            <p data-i18n="card3_desc">AI智能眼镜、手机平板保护壳、MacBook配件、键鼠、游戏手柄。</p>
-          </article>
-          <article class="card">
-            <div class="number">04</div>
-            <h3 data-i18n="card4_title">询盘跟进</h3>
-            <p data-i18n="card4_desc">提供型号、数量、包装和定制需求，即可获得结构化报价沟通。</p>
-          </article>
+              <div class="card-visual"><svg viewBox="0 0 640 360" role="img" data-i18n-aria="img1_alt" xmlns="http://www.w3.org/2000/svg"><defs>
+      <linearGradient id="bgimg1" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#0b2142"/><stop offset=".58" stop-color="#0a1730"/><stop offset="1" stop-color="#111a3e"/>
+      </linearGradient>
+      <pattern id="gridimg1" width="32" height="32" patternUnits="userSpaceOnUse">
+        <path d="M32 0H0V32" fill="none" stroke="#7dd3fc" stroke-opacity=".13" stroke-width="1"/>
+      </pattern>
+    </defs>
+    <rect width="640" height="360" fill="url(#bgimg1)"/>
+    <rect width="640" height="360" fill="url(#gridimg1)"/>
+    <circle cx="320" cy="184" r="116" fill="#38bdf8" opacity=".08"/>
+    <circle cx="320" cy="184" r="82" fill="none" stroke="#67e8f9" stroke-opacity=".16" stroke-width="2"/>
+    <g fill="none" stroke="#7dd3fc" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="148" y="166" width="70" height="96" rx="8" fill="#0ea5e9" fill-opacity=".13"/>
+        <rect x="234" y="126" width="88" height="136" rx="8" fill="#38bdf8" fill-opacity=".16"/>
+        <rect x="338" y="148" width="72" height="114" rx="8" fill="#0ea5e9" fill-opacity=".13"/>
+        <rect x="426" y="184" width="62" height="78" rx="8" fill="#8b5cf6" fill-opacity=".16" stroke="#a78bfa"/>
+        <path d="M166 190h18M166 214h18M166 238h18M254 152h20M254 178h20M254 204h20M254 230h20M356 174h18M356 200h18M356 226h18" stroke-width="3" opacity=".75"/>
+        <path d="M112 286h126l24-24h116l24 24h126" stroke="#67e8f9"/>
+        <circle cx="112" cy="286" r="7" fill="#67e8f9"/><circle cx="378" cy="262" r="7" fill="#a78bfa"/><circle cx="528" cy="286" r="7" fill="#67e8f9"/>
+        <path d="M118 96h34M135 79v34" stroke="#a78bfa" opacity=".75"/><path d="M500 88h28M514 74v28" stroke="#67e8f9" opacity=".75"/>
+        </g></svg></div>
+              <div class="number">01</div>
+              <h3 data-i18n="card1_title"></h3>
+              <p data-i18n="card1_desc"></p>
+              <ul class="card-list">
+                <li data-i18n="card1_b1"></li><li data-i18n="card1_b2"></li><li data-i18n="card1_b3"></li>
+              </ul>
+            </article>
+<article class="card">
+              <div class="card-visual"><svg viewBox="0 0 640 360" role="img" data-i18n-aria="img2_alt" xmlns="http://www.w3.org/2000/svg"><defs>
+      <linearGradient id="bgimg2" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#0b2142"/><stop offset=".58" stop-color="#0a1730"/><stop offset="1" stop-color="#111a3e"/>
+      </linearGradient>
+      <pattern id="gridimg2" width="32" height="32" patternUnits="userSpaceOnUse">
+        <path d="M32 0H0V32" fill="none" stroke="#7dd3fc" stroke-opacity=".13" stroke-width="1"/>
+      </pattern>
+    </defs>
+    <rect width="640" height="360" fill="url(#bgimg2)"/>
+    <rect width="640" height="360" fill="url(#gridimg2)"/>
+    <circle cx="320" cy="184" r="116" fill="#38bdf8" opacity=".08"/>
+    <circle cx="320" cy="184" r="82" fill="none" stroke="#67e8f9" stroke-opacity=".16" stroke-width="2"/>
+    <g fill="none" stroke="#7dd3fc" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M206 178l82-44 82 44-82 44z" fill="#38bdf8" fill-opacity=".18"/>
+        <path d="M206 178v82l82 44 82-44v-82" fill="#0ea5e9" fill-opacity=".10"/>
+        <path d="M288 222v82M206 178l82 44 82-44" stroke="#7dd3fc"/>
+        <path d="M344 146l66-35 66 35-66 35z" fill="#a78bfa" fill-opacity=".20" stroke="#a78bfa"/>
+        <path d="M344 146v66l66 35 66-35v-66M410 181v66" stroke="#a78bfa"/>
+        <circle cx="444" cy="258" r="35" fill="#0b2142" stroke="#67e8f9"/>
+        <path d="M428 258l11 11 23-25" stroke="#67e8f9" stroke-width="5"/>
+        <path d="M154 126c-18 22-20 52-5 75" stroke="#a78bfa" opacity=".8"/>
+        <path d="M149 199l-1 18 17-6" stroke="#a78bfa"/>
+        </g></svg></div>
+              <div class="number">02</div>
+              <h3 data-i18n="card2_title"></h3>
+              <p data-i18n="card2_desc"></p>
+              <ul class="card-list">
+                <li data-i18n="card2_b1"></li><li data-i18n="card2_b2"></li><li data-i18n="card2_b3"></li>
+              </ul>
+            </article>
+<article class="card">
+              <div class="card-visual"><svg viewBox="0 0 640 360" role="img" data-i18n-aria="img3_alt" xmlns="http://www.w3.org/2000/svg"><defs>
+      <linearGradient id="bgimg3" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#0b2142"/><stop offset=".58" stop-color="#0a1730"/><stop offset="1" stop-color="#111a3e"/>
+      </linearGradient>
+      <pattern id="gridimg3" width="32" height="32" patternUnits="userSpaceOnUse">
+        <path d="M32 0H0V32" fill="none" stroke="#7dd3fc" stroke-opacity=".13" stroke-width="1"/>
+      </pattern>
+    </defs>
+    <rect width="640" height="360" fill="url(#bgimg3)"/>
+    <rect width="640" height="360" fill="url(#gridimg3)"/>
+    <circle cx="320" cy="184" r="116" fill="#38bdf8" opacity=".08"/>
+    <circle cx="320" cy="184" r="82" fill="none" stroke="#67e8f9" stroke-opacity=".16" stroke-width="2"/>
+    <g fill="none" stroke="#7dd3fc" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="146" y="108" width="82" height="150" rx="20" fill="#0ea5e9" fill-opacity=".14"/>
+        <path d="M174 126h26M184 238h6" stroke-width="5"/>
+        <path d="M166 158h42M166 181h42M166 204h28" stroke="#7dd3fc" stroke-width="3" opacity=".75"/>
+        <rect x="258" y="174" width="66" height="44" rx="18" fill="#38bdf8" fill-opacity=".13"/>
+        <rect x="342" y="174" width="66" height="44" rx="18" fill="#38bdf8" fill-opacity=".13"/>
+        <path d="M324 190c9-10 18-10 27 0M258 188c-12 0-18 8-18 18M408 188c12 0 18 8 18 18"/>
+        <path d="M392 146h112a8 8 0 0 1 8 8v68H384v-68a8 8 0 0 1 8-8z" fill="#8b5cf6" fill-opacity=".15" stroke="#a78bfa"/>
+        <path d="M374 222h148l18 24H356z" fill="#8b5cf6" fill-opacity=".10" stroke="#a78bfa"/>
+        <path d="M421 168h54M421 188h42" stroke="#c4b5fd" stroke-width="3" opacity=".8"/>
+        <circle cx="448" cy="237" r="3" fill="#a78bfa" stroke="none"/>
+        </g></svg></div>
+              <div class="number">03</div>
+              <h3 data-i18n="card3_title"></h3>
+              <p data-i18n="card3_desc"></p>
+              <ul class="card-list">
+                <li data-i18n="card3_b1"></li><li data-i18n="card3_b2"></li><li data-i18n="card3_b3"></li>
+              </ul>
+            </article>
+<article class="card">
+              <div class="card-visual"><svg viewBox="0 0 640 360" role="img" data-i18n-aria="img4_alt" xmlns="http://www.w3.org/2000/svg"><defs>
+      <linearGradient id="bgimg4" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#0b2142"/><stop offset=".58" stop-color="#0a1730"/><stop offset="1" stop-color="#111a3e"/>
+      </linearGradient>
+      <pattern id="gridimg4" width="32" height="32" patternUnits="userSpaceOnUse">
+        <path d="M32 0H0V32" fill="none" stroke="#7dd3fc" stroke-opacity=".13" stroke-width="1"/>
+      </pattern>
+    </defs>
+    <rect width="640" height="360" fill="url(#bgimg4)"/>
+    <rect width="640" height="360" fill="url(#gridimg4)"/>
+    <circle cx="320" cy="184" r="116" fill="#38bdf8" opacity=".08"/>
+    <circle cx="320" cy="184" r="82" fill="none" stroke="#67e8f9" stroke-opacity=".16" stroke-width="2"/>
+    <g fill="none" stroke="#7dd3fc" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M166 112h150a18 18 0 0 1 18 18v82a18 18 0 0 1-18 18h-72l-34 28v-28h-44a18 18 0 0 1-18-18v-82a18 18 0 0 1 18-18z" fill="#0ea5e9" fill-opacity=".14"/>
+        <path d="M190 148h102M190 174h82M190 200h60" stroke-width="4" opacity=".8"/>
+        <rect x="350" y="132" width="116" height="142" rx="16" fill="#8b5cf6" fill-opacity=".15" stroke="#a78bfa"/>
+        <path d="M372 166h72M372 190h72M372 214h48" stroke="#c4b5fd" stroke-width="4" opacity=".75"/>
+        <circle cx="424" cy="248" r="24" fill="#0b2142" stroke="#67e8f9"/>
+        <path d="M413 248l8 8 16-18" stroke="#67e8f9" stroke-width="4"/>
+        <path d="M132 286h330" stroke="#67e8f9" opacity=".45"/>
+        </g></svg></div>
+              <div class="number">04</div>
+              <h3 data-i18n="card4_title"></h3>
+              <p data-i18n="card4_desc"></p>
+              <ul class="card-list">
+                <li data-i18n="card4_b1"></li><li data-i18n="card4_b2"></li><li data-i18n="card4_b3"></li>
+              </ul>
+            </article>
         </div>
       </div>
     </section>
@@ -681,7 +813,7 @@
   <script>
     (function () {
       var STORAGE_KEYS = ['yuanshou-site-language', 'siteLang'];
-      var I18N = {"en": {"title_index": "Yuanshou Digital | Shenzhen 3C Accessories Supplier", "title_products": "Products | Yuanshou Digital", "title_about": "About Us | Yuanshou Digital", "title_contact": "Contact | Yuanshou Digital", "nav_home": "Home", "nav_products": "Products", "nav_about": "About Us", "nav_contact": "Contact", "footer_intro": "Shenzhen Yuanshou Digital Co., Ltd. supports global buyers with 3C accessories, smart-device peripherals and sourcing coordination.", "footer_links": "Quick Links", "footer_contact": "Contact", "footer_location": "Shenzhen, China", "footer_note": "Product images are placeholders until replaced with approved photos.", "button": "中文", "aria": "Switch to Chinese", "index_eyebrow": "Shenzhen 3C & Smart Accessories Sourcing", "index_title": "Shenzhen 3C Accessories Supplier", "index_lead": "We supply AI smart glasses, phone cases, computer peripherals and gaming accessories. Supported by the mature Shenzhen supply chain, we offer trial orders and new product development.", "cta_products": "View Products", "cta_quote": "Get Quote", "card1_title": "Shenzhen Industrial Cluster", "card1_desc": "Complete 3C supply chain resources for fast sampling and efficient product iteration.", "card2_title": "Flexible Order Mode", "card2_desc": "Small trial orders and mixed product orders are supported. Stable bulk supply can be arranged after cooperation is established.", "card3_title": "Wide Product Range", "card3_desc": "AI smart glasses, phone and tablet cases, MacBook accessories, keyboards, mice and game controllers.", "card4_title": "Inquiry Follow-up", "card4_desc": "Send us model, quantity, packaging and customization requirements for structured quotation support.", "products_title": "Products", "products_lead": "Representative categories for global distributors, retailers and brand owners.", "product1_title": "AI Smart Glasses", "product1_desc": "AI translation, photo and video recording in a lightweight design.", "product2_title": "Phone & Tablet Accessories", "product2_desc": "Protective cases and lens accessories for iPhone, Samsung, Google and other popular models.", "product3_title": "Keyboard, Mouse & Computer Peripherals", "product3_desc": "Wireless keyboards, mice, charging stands, hubs and other office and retail accessories.", "product4_title": "Game Controllers & Accessories", "product4_desc": "Mobile game controllers, storage and charging accessories. Compatibility is confirmed before ordering.", "inquire": "Inquire", "about_title": "About Us", "about_h2": "Shenzhen 3C Product Sourcing & Order Coordination", "about_p1": "Shenzhen Yuanshou Digital Co., Ltd. is based in Shenzhen. Leveraging the mature 3C industrial cluster, we provide product sourcing, sample coordination, custom packaging and order follow-up for global distributors, retailers and brands.", "about_p2": "We support small trial orders, mixed product ranges and fast iteration. After a stable cooperation relationship is established, bulk supply arrangements can be discussed further.", "about_p3": "Our product range covers smart glasses, AI translation devices, phone and tablet accessories, computer peripherals, game controllers and related categories.", "cta_send_inquiry": "Send Inquiry", "cta_view_products": "View Products", "contact_title": "Contact Us", "contact_lead": "If you have a product list, models, quantities, packaging or customization requirements, feel free to contact us.", "label_company": "Company", "label_location": "Location", "label_whatsapp": "WhatsApp / WeChat", "label_email_main": "Main email", "label_email_backup": "Backup email", "cta_email": "Send Email Inquiry", "cta_whatsapp": "Chat on WhatsApp"}, "zh": {"title_index": "元狩数码 | 深圳 3C 智能配件供应商", "title_products": "产品中心 | 元狩数码", "title_about": "关于我们 | 元狩数码", "title_contact": "联系我们 | 元狩数码", "nav_home": "首页", "nav_products": "产品", "nav_about": "关于我们", "nav_contact": "联系我们", "footer_intro": "深圳市元狩数码有限公司为全球买家提供3C配件、智能设备外设及采购协调服务。", "footer_links": "快速导航", "footer_contact": "联系方式", "footer_location": "中国深圳", "footer_note": "产品图片为占位图，后续将替换为经确认的实拍图。", "button": "EN", "aria": "Switch to English", "index_eyebrow": "深圳 3C 与智能配件采购服务", "index_title": "深圳 3C 智能配件供应商", "index_lead": "供应AI智能眼镜、手机壳、电脑配件、外设与游戏配件，依托深圳成熟供应链，支持小单试单与新品开发。", "cta_products": "浏览产品", "cta_quote": "获取报价", "card1_title": "深圳产业集群", "card1_desc": "完整3C供应链资源，打样快、新品迭代效率高。", "card2_title": "灵活订单模式", "card2_desc": "支持小批量试单、产品组合，建立信任后可稳定大批量供货。", "card3_title": "丰富产品品类", "card3_desc": "AI智能眼镜、手机平板保护壳、MacBook配件、键鼠、游戏手柄。", "card4_title": "询盘跟进", "card4_desc": "提供型号、数量、包装和定制需求，即可获得结构化报价沟通。", "products_title": "产品中心", "products_lead": "面向全球分销商、零售商和品牌方的代表性产品品类。", "product1_title": "AI智能眼镜", "product1_desc": "AI翻译、拍摄录像，轻量化设计。", "product2_title": "手机与平板配件", "product2_desc": "适配 iPhone、Samsung、Google 等主流机型的保护壳与镜头配件。", "product3_title": "键鼠与电脑外设", "product3_desc": "无线键鼠、充电支架、扩展配件等办公与零售产品。", "product4_title": "游戏手柄与配件", "product4_desc": "手游手柄、收纳与充电配件，具体兼容性下单前确认。", "inquire": "立即询盘", "about_title": "关于我们", "about_h2": "深圳 3C 产品寻源与订单协调", "about_p1": "深圳市元狩数码有限公司扎根深圳，依托成熟的 3C 产业集群，为全球分销商、零售商和品牌方提供产品寻源、样品协调、定制包装和订单跟进服务。", "about_p2": "我们支持小批量试单、产品组合和快速迭代。双方建立稳定合作关系后，可进一步沟通大批量供货安排。", "about_p3": "产品覆盖智能眼镜、AI 翻译设备、手机和平板保护配件、电脑外设、游戏手柄等品类。", "cta_send_inquiry": "发送询盘", "cta_view_products": "查看产品", "contact_title": "联系我们", "contact_lead": "如有产品清单、型号、数量、包装或定制需求，欢迎随时联系我们。", "label_company": "公司名称", "label_location": "地址", "label_whatsapp": "WhatsApp / 微信", "label_email_main": "主邮箱", "label_email_backup": "备用邮箱", "cta_email": "发送邮件询盘", "cta_whatsapp": "WhatsApp 沟通"}};
+      var I18N = {"en": {"title_index": "Yuanshou Digital | Shenzhen 3C Accessories Supplier", "title_products": "Products | Yuanshou Digital", "title_about": "About Us | Yuanshou Digital", "title_contact": "Contact | Yuanshou Digital", "nav_home": "Home", "nav_products": "Products", "nav_about": "About Us", "nav_contact": "Contact", "footer_intro": "Shenzhen Yuanshou Digital Co., Ltd. supports global buyers with 3C accessories, smart-device peripherals and sourcing coordination.", "footer_links": "Quick Links", "footer_contact": "Contact", "footer_location": "Shenzhen, China", "footer_note": "Product images are placeholders until replaced with approved photos.", "button": "中文", "aria": "Switch to Chinese", "index_eyebrow": "Shenzhen 3C & Smart Accessories Sourcing", "index_title": "Shenzhen 3C Accessories Supplier", "index_lead": "We supply AI smart glasses, phone cases, computer peripherals and gaming accessories. Supported by the mature Shenzhen supply chain, we offer trial orders and new product development.", "cta_products": "View Products", "cta_quote": "Get Quote", "card1_title": "Shenzhen Industrial Cluster", "card1_desc": "Complete 3C supply chain resources for fast sampling and efficient product iteration.", "card2_title": "Flexible Order Mode", "card2_desc": "Small trial orders and mixed product orders are supported. Stable bulk supply can be arranged after cooperation is established.", "card3_title": "Wide Product Range", "card3_desc": "AI smart glasses, phone and tablet cases, MacBook accessories, keyboards, mice and game controllers.", "card4_title": "Inquiry Follow-up", "card4_desc": "Send us model, quantity, packaging and customization requirements for structured quotation support.", "products_title": "Products", "products_lead": "Representative categories for global distributors, retailers and brand owners.", "product1_title": "AI Smart Glasses", "product1_desc": "AI translation, photo and video recording in a lightweight design.", "product2_title": "Phone & Tablet Accessories", "product2_desc": "Protective cases and lens accessories for iPhone, Samsung, Google and other popular models.", "product3_title": "Keyboard, Mouse & Computer Peripherals", "product3_desc": "Wireless keyboards, mice, charging stands, hubs and other office and retail accessories.", "product4_title": "Game Controllers & Accessories", "product4_desc": "Mobile game controllers, storage and charging accessories. Compatibility is confirmed before ordering.", "inquire": "Inquire", "about_title": "About Us", "about_h2": "Shenzhen 3C Product Sourcing & Order Coordination", "about_p1": "Shenzhen Yuanshou Digital Co., Ltd. is based in Shenzhen. Leveraging the mature 3C industrial cluster, we provide product sourcing, sample coordination, custom packaging and order follow-up for global distributors, retailers and brands.", "about_p2": "We support small trial orders, mixed product ranges and fast iteration. After a stable cooperation relationship is established, bulk supply arrangements can be discussed further.", "about_p3": "Our product range covers smart glasses, AI translation devices, phone and tablet accessories, computer peripherals, game controllers and related categories.", "cta_send_inquiry": "Send Inquiry", "cta_view_products": "View Products", "contact_title": "Contact Us", "contact_lead": "If you have a product list, models, quantities, packaging or customization requirements, feel free to contact us.", "label_company": "Company", "label_location": "Location", "label_whatsapp": "WhatsApp / WeChat", "label_email_main": "Main email", "label_email_backup": "Backup email", "cta_email": "Send Email Inquiry", "cta_whatsapp": "Chat on WhatsApp", "img1_alt": "Shenzhen electronics supply chain illustration", "img2_alt": "Flexible trial order and mixed product sourcing illustration", "img3_alt": "Smart glasses, phone cases, computer peripherals and gaming accessories", "img4_alt": "Quotation, sample, inspection and shipping follow-up illustration", "card1_b1": "Mature electronics supply chain and component resources", "card1_b2": "Fast sampling, model updates and product iteration", "card1_b3": "Factory coordination, inspection and shipping follow-up", "card2_b1": "Small trial orders and mixed SKU combinations", "card2_b2": "MOQ evaluated by product, packaging and customization", "card2_b3": "Stable bulk supply after cooperation is established", "card3_b1": "AI smart glasses and translation devices", "card3_b2": "Phone, tablet cases, screen and lens protection", "card3_b3": "MacBook accessories, keyboards, mice, hubs and controllers", "card4_b1": "Review models, quantities, packaging and customization", "card4_b2": "Quotation, sampling and production progress follow-up", "card4_b3": "Export documentation and shipping coordination"}, "zh": {"title_index": "元狩数码 | 深圳 3C 智能配件供应商", "title_products": "产品中心 | 元狩数码", "title_about": "关于我们 | 元狩数码", "title_contact": "联系我们 | 元狩数码", "nav_home": "首页", "nav_products": "产品", "nav_about": "关于我们", "nav_contact": "联系我们", "footer_intro": "深圳市元狩数码有限公司为全球买家提供3C配件、智能设备外设及采购协调服务。", "footer_links": "快速导航", "footer_contact": "联系方式", "footer_location": "中国深圳", "footer_note": "产品图片为占位图，后续将替换为经确认的实拍图。", "button": "EN", "aria": "Switch to English", "index_eyebrow": "深圳 3C 与智能配件采购服务", "index_title": "深圳 3C 智能配件供应商", "index_lead": "供应AI智能眼镜、手机壳、电脑配件、外设与游戏配件，依托深圳成熟供应链，支持小单试单与新品开发。", "cta_products": "浏览产品", "cta_quote": "获取报价", "card1_title": "深圳产业集群", "card1_desc": "完整3C供应链资源，打样快、新品迭代效率高。", "card2_title": "灵活订单模式", "card2_desc": "支持小批量试单、产品组合，建立信任后可稳定大批量供货。", "card3_title": "丰富产品品类", "card3_desc": "AI智能眼镜、手机平板保护壳、MacBook配件、键鼠、游戏手柄。", "card4_title": "询盘跟进", "card4_desc": "提供型号、数量、包装和定制需求，即可获得结构化报价沟通。", "products_title": "产品中心", "products_lead": "面向全球分销商、零售商和品牌方的代表性产品品类。", "product1_title": "AI智能眼镜", "product1_desc": "AI翻译、拍摄录像，轻量化设计。", "product2_title": "手机与平板配件", "product2_desc": "适配 iPhone、Samsung、Google 等主流机型的保护壳与镜头配件。", "product3_title": "键鼠与电脑外设", "product3_desc": "无线键鼠、充电支架、扩展配件等办公与零售产品。", "product4_title": "游戏手柄与配件", "product4_desc": "手游手柄、收纳与充电配件，具体兼容性下单前确认。", "inquire": "立即询盘", "about_title": "关于我们", "about_h2": "深圳 3C 产品寻源与订单协调", "about_p1": "深圳市元狩数码有限公司扎根深圳，依托成熟的 3C 产业集群，为全球分销商、零售商和品牌方提供产品寻源、样品协调、定制包装和订单跟进服务。", "about_p2": "我们支持小批量试单、产品组合和快速迭代。双方建立稳定合作关系后，可进一步沟通大批量供货安排。", "about_p3": "产品覆盖智能眼镜、AI 翻译设备、手机和平板保护配件、电脑外设、游戏手柄等品类。", "cta_send_inquiry": "发送询盘", "cta_view_products": "查看产品", "contact_title": "联系我们", "contact_lead": "如有产品清单、型号、数量、包装或定制需求，欢迎随时联系我们。", "label_company": "公司名称", "label_location": "地址", "label_whatsapp": "WhatsApp / 微信", "label_email_main": "主邮箱", "label_email_backup": "备用邮箱", "cta_email": "发送邮件询盘", "cta_whatsapp": "WhatsApp 沟通", "img1_alt": "深圳电子供应链示意图", "img2_alt": "小单试单与多品类组合示意图", "img3_alt": "智能眼镜、手机配件、电脑外设和游戏配件示意图", "img4_alt": "报价、样品、验货与出货跟进示意图", "card1_b1": "成熟电子供应链与元器件资源", "card1_b2": "快速打样、改款和新品迭代", "card1_b3": "工厂对接、验货及出货协调", "card2_b1": "支持小单试单和多 SKU 组合", "card2_b2": "起订量按产品、包装和定制需求评估", "card2_b3": "建立稳定合作后可安排批量供货", "card3_b1": "AI 智能眼镜与翻译设备", "card3_b2": "手机、平板保护壳及屏幕镜头配件", "card3_b3": "MacBook 配件、键鼠、扩展坞和游戏手柄", "card4_b1": "核对型号、数量、包装和定制需求", "card4_b2": "报价、样品及生产进度跟进", "card4_b3": "出口资料和出货物流协调"}};
       function getLang() {
         var q = new URLSearchParams(location.search).get('lang');
         if (q === 'zh' || q === 'en') return q;
@@ -706,6 +838,10 @@
         document.querySelectorAll('[data-i18n]').forEach(function (el) {
           var key = el.getAttribute('data-i18n');
           if (dict[key] !== undefined) el.textContent = dict[key];
+        });
+        document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
+          var ariaKey = el.getAttribute('data-i18n-aria');
+          if (dict[ariaKey] !== undefined) el.setAttribute('aria-label', dict[ariaKey]);
         });
         var btn = document.getElementById('langBtn');
         if (btn) {
