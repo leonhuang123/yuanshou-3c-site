@@ -3,8 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About Us | Yuanshou Digital</title>
-  <meta name="description" content="Shenzhen Yuanshou Digital Co., Ltd. supplies 3C accessories, smart glasses, phone cases, peripherals and related products.">
+  <title>关于我们 | 元狩数码</title>
+  <meta name="description" content="Shenzhen Yuanshou Digital Co., Ltd. supplies AI smart glasses, phone cases, computer peripherals and related products.">
+
+  <script>
+    (function () {
+      var keys = ['yuanshou-site-language', 'siteLang'];
+      var lang = 'zh';
+      var q = new URLSearchParams(location.search).get('lang');
+      if (q === 'zh' || q === 'en') lang = q;
+      else {
+        try {
+          for (var i = 0; i < keys.length; i++) {
+            var saved = localStorage.getItem(keys[i]);
+            if (saved === 'zh' || saved === 'en') { lang = saved; break; }
+          }
+        } catch (e) {}
+        if (lang === 'zh' && (navigator.language || 'en').toLowerCase().indexOf('zh') !== 0) lang = 'en';
+      }
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      document.documentElement.dataset.lang = lang;
+    })();
+  </script>
 <style>
     :root {
       --bg: #07101f;
@@ -554,35 +574,21 @@
     }
   </style>
 <style>
-    .simple-hero { padding: clamp(58px, 9vw, 92px) 0 56px; text-align: center; }
-    .simple-hero .eyebrow { margin-left: auto; margin-right: auto; }
-    .simple-hero h1 { margin-left: auto; margin-right: auto; }
-    .simple-hero .hero-lead { margin-left: auto; margin-right: auto; }
-    .simple-hero .hero-actions { justify-content: center; }
-    .page-section { padding: 24px 0 82px; }
-    .info-panel {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: clamp(26px, 4vw, 38px);
-      border: 1px solid rgba(155,231,255,.24);
-      border-radius: 24px;
-      background: linear-gradient(145deg, rgba(16,36,69,.94), rgba(7,18,38,.94));
-      box-shadow: var(--shadow);
-    }
-    .info-panel h2 { margin: 0 0 16px; color:#fff; font-size: clamp(25px,3vw,34px); letter-spacing:-.03em; }
-    .info-panel p { color: var(--muted); line-height:1.8; margin:0 0 14px; }
-    .info-panel p:last-child { margin-bottom:0; }
-    .contact-list { display:grid; gap:14px; margin-top:22px; }
-    .contact-line {
-      padding:16px 18px;
-      border:1px solid var(--line);
-      border-radius:15px;
-      background:rgba(72,200,255,.06);
-      color:#d7e7fb;
-    }
-    .contact-line strong { color:var(--cyan-soft); display:block; margin-bottom:3px; font-size:13px; }
-    .contact-line a { color:var(--cyan-soft); word-break:break-word; }
-    .product-grid .card { min-height:210px; }
+  .simple-hero { padding: clamp(58px, 9vw, 92px) 0 56px; text-align: center; }
+  .simple-hero .eyebrow { margin-left:auto; margin-right:auto; }
+  .simple-hero h1 { margin-left:auto; margin-right:auto; }
+  .simple-hero .hero-lead { margin-left:auto; margin-right:auto; }
+  .simple-hero .hero-actions { justify-content:center; }
+  .page-section { padding:24px 0 82px; }
+  .info-panel { max-width:900px; margin:0 auto; padding:clamp(26px,4vw,38px); border:1px solid rgba(155,231,255,.24); border-radius:24px; background:linear-gradient(145deg,rgba(16,36,69,.94),rgba(7,18,38,.94)); box-shadow:var(--shadow); }
+  .info-panel h2 { margin:0 0 16px; color:#fff; font-size:clamp(25px,3vw,34px); letter-spacing:-.03em; }
+  .info-panel p { color:var(--muted); line-height:1.8; margin:0 0 14px; }
+  .info-panel p:last-child { margin-bottom:0; }
+  .contact-list { display:grid; gap:14px; margin-top:22px; }
+  .contact-line { padding:16px 18px; border:1px solid var(--line); border-radius:15px; background:rgba(72,200,255,.06); color:#d7e7fb; }
+  .contact-line strong { color:var(--cyan-soft); display:block; margin-bottom:3px; font-size:13px; }
+  .contact-line a { color:var(--cyan-soft); word-break:break-word; }
+  .product-grid .card { min-height:210px; }
 </style>
 </head>
 <body>
@@ -590,57 +596,42 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html"><span class="brand-mark">Y</span>Yuanshou Digital</a>
-      <nav class="main-nav" aria-label="Main navigation"><a href="index.html">首页</a>
-<a href="products.html">产品</a>
-<a href="about.html" class="active">关于我们</a>
-<a href="contact.html">联系我们</a></nav>
+      <nav class="main-nav" aria-label="Main navigation"><a href="index.html" data-i18n="nav_home">...</a>
+<a href="products.html" data-i18n="nav_products">...</a>
+<a href="about.html" class="active" data-i18n="nav_about">...</a>
+<a href="contact.html" data-i18n="nav_contact">...</a></nav>
       <button class="lang-btn" id="langBtn" type="button">EN</button>
     </div>
   </header>
-
 <main>
-
-    <section class="simple-hero">
-      <div class="container"><h1>About Us</h1></div>
-    </section>
-    <section class="page-section">
-      <div class="container">
-        <div class="info-panel">
-          <h2>深圳 3C 产品寻源与订单协调</h2>
-          <p>深圳市元狩数码有限公司扎根深圳，依托成熟的 3C 产业集群，为全球分销商、零售商和品牌方提供产品寻源、样品协调、定制包装和订单跟进服务。</p>
-          <p>我们支持小批量试单、产品组合和快速迭代。双方建立稳定合作关系后，可进一步沟通大批量供货安排。</p>
-          <p>产品覆盖智能眼镜、AI 翻译设备、手机和平板保护配件、电脑外设、游戏手柄等品类。</p>
-          <div class="hero-actions" style="margin-top:24px">
-            <a class="btn btn-primary" href="contact.html">发送询盘</a>
-            <a class="btn btn-ghost" href="products.html">查看产品</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-</main>
+<section class="simple-hero"><div class="container"><h1 data-i18n="about_title"></h1></div></section>
+<section class="page-section"><div class="container"><div class="info-panel">
+<h2 data-i18n="about_h2"></h2>
+<p data-i18n="about_p1"></p><p data-i18n="about_p2"></p><p data-i18n="about_p3"></p>
+<div class="hero-actions" style="margin-top:24px"><a class="btn btn-primary" href="contact.html" data-i18n="cta_send_inquiry"></a><a class="btn btn-ghost" href="products.html" data-i18n="cta_view_products"></a></div>
+</div></div></section></main>
 
   <footer>
     <div class="container">
       <div class="footer-grid">
         <div>
           <a class="brand" href="index.html"><span class="brand-mark">Y</span>Yuanshou Digital</a>
-          <p style="margin-top:16px">Shenzhen Yuanshou Digital Co., Ltd. supports global buyers with 3C accessories, smart-device peripherals and sourcing coordination.</p>
+          <p style="margin-top:16px" data-i18n="footer_intro"></p>
         </div>
         <div>
-          <h3>Quick Links</h3>
+          <h3 data-i18n="footer_links"></h3>
           <ul>
-            <li><a href="index.html">首页</a></li>
-            <li><a href="products.html">产品</a></li>
-            <li><a href="about.html">关于我们</a></li>
-            <li><a href="contact.html">联系我们</a></li>
+            <li><a href="index.html" data-i18n="nav_home"></a></li>
+            <li><a href="products.html" data-i18n="nav_products"></a></li>
+            <li><a href="about.html" data-i18n="nav_about"></a></li>
+            <li><a href="contact.html" data-i18n="nav_contact"></a></li>
           </ul>
         </div>
         <div>
-          <h3>Contact</h3>
+          <h3 data-i18n="footer_contact"></h3>
           <ul>
             <li>Shenzhen Yuanshou Digital Co., Ltd.</li>
-            <li>Shenzhen, China</li>
+            <li data-i18n="footer_location"></li>
             <li><a href="mailto:huangjian@yuanshoutrade.cn">huangjian@yuanshoutrade.cn</a></li>
             <li><a href="mailto:jsjbindu276@gmail.com">jsjbindu276@gmail.com</a></li>
             <li><a href="https://wa.me/8613418774716" target="_blank" rel="noopener noreferrer">WhatsApp / WeChat: +86 134 1877 4716</a></li>
@@ -649,126 +640,59 @@
       </div>
       <div class="copyright">
         <span>© 2026 Shenzhen Yuanshou Digital Co., Ltd.</span>
-        <span>Product images are placeholders until replaced with approved photos.</span>
+        <span data-i18n="footer_note"></span>
       </div>
     </div>
   </footer>
 
-
-<script>
-(function () {
-  var STORAGE_KEYS = ['yuanshou-site-language', 'siteLang'];
-  var textMap = {
-    '首页': 'Home', '产品': 'Products', '关于我们': 'About Us', '联系我们': 'Contact',
-    '深圳 3C 智能配件供应商': 'Shenzhen 3C Accessories Supplier',
-    '供应AI智能眼镜、手机壳、电脑配件、外设与游戏配件，依托深圳成熟供应链，支持小单试单与新品开发。':
-      'We supply AI smart glasses, phone cases, computer peripherals and gaming accessories. Supported by the mature Shenzhen supply chain, we offer trial orders and new product development.',
-    '浏览产品': 'View Products',
-    '深圳产业集群': 'Shenzhen Industrial Cluster',
-    '完整3C供应链资源，打样快、新品迭代效率高。': 'Complete 3C supply chain resources for fast sampling and efficient product iteration.',
-    '灵活订单模式': 'Flexible Order Mode',
-    '支持小批量试单、产品组合，建立信任后可稳定大批量供货。': 'Small trial orders and mixed product orders are supported. Stable bulk supply can be arranged after cooperation is established.',
-    '丰富产品品类': 'Wide Product Range',
-    'AI智能眼镜、手机平板保护壳、MacBook配件、键鼠、游戏手柄。': 'AI smart glasses, phone and tablet cases, MacBook accessories, keyboards, mice and game controllers.',
-    'Our Products': '我们的产品',
-    'AI智能眼镜': 'AI Smart Glasses',
-    'AI翻译、拍摄录像，轻量化设计。': 'AI translation, photo and video recording, lightweight design.',
-    '手机与平板配件': 'Phone & Tablet Accessories',
-    '适配 iPhone、Samsung、Google 等主流机型的保护壳与镜头配件。': 'Protective and lens accessories for iPhone, Samsung, Google and other popular models.',
-    '键鼠与电脑外设': 'Keyboard, Mouse & Computer Peripherals',
-    '无线键鼠、充电支架、扩展配件等办公与零售产品。': 'Wireless keyboards, mice, charging stands, hubs and other office and retail accessories.',
-    '游戏手柄与配件': 'Game Controllers & Accessories',
-    '手游手柄、收纳与充电配件，具体兼容性下单前确认。': 'Mobile game controllers, storage and charging accessories. Compatibility is confirmed before order.',
-    'About Us': '关于我们',
-    '深圳市元狩数码有限公司扎根深圳，依托成熟的 3C 产业集群，为全球分销商、零售商和品牌方提供产品寻源、样品协调、定制包装和订单跟进服务。':
-      'Shenzhen Yuanshou Digital Co., Ltd. is based in Shenzhen. Leveraging the mature 3C industrial cluster, we provide product sourcing, sample coordination, custom packaging and order follow-up for global distributors, retailers and brands.',
-    '我们支持小批量试单、产品组合和快速迭代。双方建立稳定合作关系后，可进一步沟通大批量供货安排。':
-      'We support small trial orders, mixed product ranges and fast iteration. After a stable cooperation relationship is established, bulk supply arrangements can be discussed further.',
-    '产品覆盖智能眼镜、AI 翻译设备、手机和平板保护配件、电脑外设、游戏手柄等品类。':
-      'Our product range covers smart glasses, AI translation devices, phone and tablet accessories, computer peripherals, game controllers and related categories.',
-    'Contact Us': '联系我们',
-    '公司名称': 'Company',
-    '地址': 'Location',
-    'WhatsApp / 微信': 'WhatsApp / WeChat',
-    '主邮箱': 'Main email',
-    '备用邮箱': 'Backup email',
-    '如有产品清单、型号、数量、包装或定制需求，欢迎随时联系我们。':
-      'If you have a product list, models, quantities, packaging or customization requirements, feel free to contact us.'
-  };
-  var titles = {
-    index: { zh: '元狩数码 | 深圳 3C 智能配件供应商', en: 'Yuanshou Digital | Shenzhen 3C Accessories Supplier' },
-    products: { zh: '产品中心 | 元狩数码', en: 'Products | Yuanshou Digital' },
-    about: { zh: '关于我们 | 元狩数码', en: 'About Us | Yuanshou Digital' },
-    contact: { zh: '联系我们 | 元狩数码', en: 'Contact | Yuanshou Digital' }
-  };
-  var original = new WeakMap();
-  var btn = document.getElementById('langBtn');
-
-  function pageName() {
-    var file = location.pathname.split('/').pop() || 'index.html';
-    return file.replace('.html', '');
-  }
-  function initialLang() {
-    var q = new URLSearchParams(location.search).get('lang');
-    if (q === 'zh' || q === 'en') return q;
-    try {
-      for (var i = 0; i < STORAGE_KEYS.length; i++) {
-        var saved = localStorage.getItem(STORAGE_KEYS[i]);
-        if (saved === 'zh' || saved === 'en') return saved;
+  <script>
+    (function () {
+      var STORAGE_KEYS = ['yuanshou-site-language', 'siteLang'];
+      var I18N = {"en": {"title_index": "Yuanshou Digital | Shenzhen 3C Accessories Supplier", "title_products": "Products | Yuanshou Digital", "title_about": "About Us | Yuanshou Digital", "title_contact": "Contact | Yuanshou Digital", "nav_home": "Home", "nav_products": "Products", "nav_about": "About Us", "nav_contact": "Contact", "footer_intro": "Shenzhen Yuanshou Digital Co., Ltd. supports global buyers with 3C accessories, smart-device peripherals and sourcing coordination.", "footer_links": "Quick Links", "footer_contact": "Contact", "footer_location": "Shenzhen, China", "footer_note": "Product images are placeholders until replaced with approved photos.", "button": "中文", "aria": "Switch to Chinese", "index_eyebrow": "Shenzhen 3C & Smart Accessories Sourcing", "index_title": "Shenzhen 3C Accessories Supplier", "index_lead": "We supply AI smart glasses, phone cases, computer peripherals and gaming accessories. Supported by the mature Shenzhen supply chain, we offer trial orders and new product development.", "cta_products": "View Products", "cta_quote": "Get Quote", "card1_title": "Shenzhen Industrial Cluster", "card1_desc": "Complete 3C supply chain resources for fast sampling and efficient product iteration.", "card2_title": "Flexible Order Mode", "card2_desc": "Small trial orders and mixed product orders are supported. Stable bulk supply can be arranged after cooperation is established.", "card3_title": "Wide Product Range", "card3_desc": "AI smart glasses, phone and tablet cases, MacBook accessories, keyboards, mice and game controllers.", "card4_title": "Inquiry Follow-up", "card4_desc": "Send us model, quantity, packaging and customization requirements for structured quotation support.", "products_title": "Products", "products_lead": "Representative categories for global distributors, retailers and brand owners.", "product1_title": "AI Smart Glasses", "product1_desc": "AI translation, photo and video recording in a lightweight design.", "product2_title": "Phone & Tablet Accessories", "product2_desc": "Protective cases and lens accessories for iPhone, Samsung, Google and other popular models.", "product3_title": "Keyboard, Mouse & Computer Peripherals", "product3_desc": "Wireless keyboards, mice, charging stands, hubs and other office and retail accessories.", "product4_title": "Game Controllers & Accessories", "product4_desc": "Mobile game controllers, storage and charging accessories. Compatibility is confirmed before ordering.", "inquire": "Inquire", "about_title": "About Us", "about_h2": "Shenzhen 3C Product Sourcing & Order Coordination", "about_p1": "Shenzhen Yuanshou Digital Co., Ltd. is based in Shenzhen. Leveraging the mature 3C industrial cluster, we provide product sourcing, sample coordination, custom packaging and order follow-up for global distributors, retailers and brands.", "about_p2": "We support small trial orders, mixed product ranges and fast iteration. After a stable cooperation relationship is established, bulk supply arrangements can be discussed further.", "about_p3": "Our product range covers smart glasses, AI translation devices, phone and tablet accessories, computer peripherals, game controllers and related categories.", "cta_send_inquiry": "Send Inquiry", "cta_view_products": "View Products", "contact_title": "Contact Us", "contact_lead": "If you have a product list, models, quantities, packaging or customization requirements, feel free to contact us.", "label_company": "Company", "label_location": "Location", "label_whatsapp": "WhatsApp / WeChat", "label_email_main": "Main email", "label_email_backup": "Backup email", "cta_email": "Send Email Inquiry", "cta_whatsapp": "Chat on WhatsApp"}, "zh": {"title_index": "元狩数码 | 深圳 3C 智能配件供应商", "title_products": "产品中心 | 元狩数码", "title_about": "关于我们 | 元狩数码", "title_contact": "联系我们 | 元狩数码", "nav_home": "首页", "nav_products": "产品", "nav_about": "关于我们", "nav_contact": "联系我们", "footer_intro": "深圳市元狩数码有限公司为全球买家提供3C配件、智能设备外设及采购协调服务。", "footer_links": "快速导航", "footer_contact": "联系方式", "footer_location": "中国深圳", "footer_note": "产品图片为占位图，后续将替换为经确认的实拍图。", "button": "EN", "aria": "Switch to English", "index_eyebrow": "深圳 3C 与智能配件采购服务", "index_title": "深圳 3C 智能配件供应商", "index_lead": "供应AI智能眼镜、手机壳、电脑配件、外设与游戏配件，依托深圳成熟供应链，支持小单试单与新品开发。", "cta_products": "浏览产品", "cta_quote": "获取报价", "card1_title": "深圳产业集群", "card1_desc": "完整3C供应链资源，打样快、新品迭代效率高。", "card2_title": "灵活订单模式", "card2_desc": "支持小批量试单、产品组合，建立信任后可稳定大批量供货。", "card3_title": "丰富产品品类", "card3_desc": "AI智能眼镜、手机平板保护壳、MacBook配件、键鼠、游戏手柄。", "card4_title": "询盘跟进", "card4_desc": "提供型号、数量、包装和定制需求，即可获得结构化报价沟通。", "products_title": "产品中心", "products_lead": "面向全球分销商、零售商和品牌方的代表性产品品类。", "product1_title": "AI智能眼镜", "product1_desc": "AI翻译、拍摄录像，轻量化设计。", "product2_title": "手机与平板配件", "product2_desc": "适配 iPhone、Samsung、Google 等主流机型的保护壳与镜头配件。", "product3_title": "键鼠与电脑外设", "product3_desc": "无线键鼠、充电支架、扩展配件等办公与零售产品。", "product4_title": "游戏手柄与配件", "product4_desc": "手游手柄、收纳与充电配件，具体兼容性下单前确认。", "inquire": "立即询盘", "about_title": "关于我们", "about_h2": "深圳 3C 产品寻源与订单协调", "about_p1": "深圳市元狩数码有限公司扎根深圳，依托成熟的 3C 产业集群，为全球分销商、零售商和品牌方提供产品寻源、样品协调、定制包装和订单跟进服务。", "about_p2": "我们支持小批量试单、产品组合和快速迭代。双方建立稳定合作关系后，可进一步沟通大批量供货安排。", "about_p3": "产品覆盖智能眼镜、AI 翻译设备、手机和平板保护配件、电脑外设、游戏手柄等品类。", "cta_send_inquiry": "发送询盘", "cta_view_products": "查看产品", "contact_title": "联系我们", "contact_lead": "如有产品清单、型号、数量、包装或定制需求，欢迎随时联系我们。", "label_company": "公司名称", "label_location": "地址", "label_whatsapp": "WhatsApp / 微信", "label_email_main": "主邮箱", "label_email_backup": "备用邮箱", "cta_email": "发送邮件询盘", "cta_whatsapp": "WhatsApp 沟通"}};
+      function getLang() {
+        var q = new URLSearchParams(location.search).get('lang');
+        if (q === 'zh' || q === 'en') return q;
+        try {
+          for (var i = 0; i < STORAGE_KEYS.length; i++) {
+            var saved = localStorage.getItem(STORAGE_KEYS[i]);
+            if (saved === 'zh' || saved === 'en') return saved;
+          }
+        } catch (e) {}
+        return (navigator.language || 'en').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en';
       }
-    } catch (e) {}
-    return (navigator.language || 'en').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en';
-  }
-  function save(lang) {
-    try { STORAGE_KEYS.forEach(function (k) { localStorage.setItem(k, lang); }); } catch (e) {}
-  }
-  function translate(lang) {
-    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
-    var title = titles[pageName()];
-    if (title) document.title = title[lang];
-
-    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
-      acceptNode: function (node) {
-        if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
-        var p = node.parentElement;
-        if (p && p.closest('script,style,noscript')) return NodeFilter.FILTER_REJECT;
-        return NodeFilter.FILTER_ACCEPT;
+      function saveLang(lang) {
+        try { STORAGE_KEYS.forEach(function (key) { localStorage.setItem(key, lang); }); } catch (e) {}
       }
-    });
-    var nodes = [];
-    while (walker.nextNode()) nodes.push(walker.currentNode);
-
-    nodes.forEach(function (node) {
-      if (!original.has(node)) original.set(node, node.nodeValue);
-      var raw = original.get(node);
-      var key = raw.trim();
-      var lead = raw.match(/^\s*/)[0];
-      var tail = raw.match(/\s*$/)[0];
-      var value = raw;
-      if (lang === 'en' && textMap[key]) value = textMap[key];
-      node.nodeValue = lead + value + tail;
-    });
-
-    if (btn) {
-      btn.textContent = lang === 'en' ? '中文' : 'EN';
-      btn.setAttribute('aria-label', lang === 'en' ? 'Switch to Chinese' : 'Switch to English');
-    }
-  }
-
-  var lang = initialLang();
-  translate(lang);
-  if (btn) btn.addEventListener('click', function () {
-    lang = lang === 'en' ? 'zh' : 'en';
-    save(lang);
-    translate(lang);
-    try {
-      var url = new URL(location.href);
-      url.searchParams.set('lang', lang);
-      history.replaceState(null, '', url.toString());
-    } catch (e) {}
-  });
-})();
-</script>
+      function applyLang(lang) {
+        var dict = I18N[lang] || I18N.en;
+        document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+        document.documentElement.dataset.lang = lang;
+        var page = location.pathname.split('/').pop().replace('.html', '') || 'index';
+        var titleKey = 'title_' + (page === 'index' ? 'index' : page);
+        if (dict[titleKey]) document.title = dict[titleKey];
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          var key = el.getAttribute('data-i18n');
+          if (dict[key] !== undefined) el.textContent = dict[key];
+        });
+        var btn = document.getElementById('langBtn');
+        if (btn) {
+          btn.textContent = dict.button;
+          btn.setAttribute('aria-label', dict.aria);
+        }
+      }
+      var lang = getLang();
+      applyLang(lang);
+      var btn = document.getElementById('langBtn');
+      if (btn) btn.addEventListener('click', function () {
+        lang = lang === 'en' ? 'zh' : 'en';
+        saveLang(lang);
+        applyLang(lang);
+        var url = new URL(location.href);
+        url.searchParams.set('lang', lang);
+        history.replaceState(null, '', url.toString());
+      });
+    })();
+  </script>
 
 </body>
 </html>
