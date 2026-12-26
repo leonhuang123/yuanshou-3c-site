@@ -1,82 +1,173 @@
-{
-  "meta": {
-    "version": "2026-12-26",
-    "imageBase": "images/",
-    "note": "Images are stored under images/. Each image path is relative to the images folder. Random filenames are allowed.",
-    "lastUpdated": "2026-12-26"
-  },
-  "products": [
-    {
-      "sku": "GL-001",
-      "categoryZh": "AI智能眼镜",
-      "categoryEn": "AI Smart Glasses",
-      "titleZh": "AI智能眼镜 800W高清摄像头实时翻译开放耳音频",
-      "titleEn": "AI Smart Glasses with 800W HD Camera, Real-Time Translation and Open-Ear Audio",
-      "summaryZh": "支持实时AI翻译、AI视觉、免手持拍摄和开放耳音频。具体功能、续航、连接方式及定制选项以最终型号确认为准。",
-      "summaryEn": "Features include real-time AI translation, AI vision, hands-free capture and open-ear audio. Functions, battery life, connectivity and customization options are confirmed by the final model.",
-      "material": {
-        "zh": "以具体型号规格为准",
-        "en": "Subject to the confirmed model specification"
-      },
-      "origin": {
-        "zh": "中国深圳",
-        "en": "Shenzhen, China"
-      },
-      "moq": {
-        "zh": "",
-        "en": ""
-      },
-      "featuresZh": [
-        "800W高清摄像头及免手持拍摄",
-        "实时AI翻译与AI视觉功能",
-        "开放耳音频，适合日常通勤和沟通场景",
-        "包装、颜色、Logo及功能配置可按订单评估"
-      ],
-      "featuresEn": [
-        "800W HD camera and hands-free capture",
-        "Real-time AI translation and AI vision",
-        "Open-ear audio for daily communication and travel",
-        "Packaging, colors, logo and configurations can be evaluated per order"
-      ],
-      "images": [
-        "GL-001/main.jpg"
-      ],
-      "updatedAt": "2026-12-26"
-    },
-    {
-      "sku": "PC-001",
-      "categoryZh": "手机与平板配件",
-      "categoryEn": "Phone & Tablet Accessories",
-      "titleZh": "适用华为Pura X Max折叠屏手机壳金属无边框磁吸旋转支架",
-      "titleEn": "Metal Frameless Magnetic Rotating Stand Case for Huawei Pura X Max Foldable Phone",
-      "summaryZh": "示例产品资料：适用于指定折叠屏机型，包含磁吸、旋转支架和金属边框等卖点。材质、适配型号、包装和定制要求请以供应商确认及样品为准。",
-      "summaryEn": "Sample product data for a specified foldable phone model, with magnetic attachment, rotating stand and metal-frame highlights. Material, compatibility, packaging and customization are subject to supplier confirmation and samples.",
-      "material": {
-        "zh": "金属",
-        "en": "Metal"
-      },
-      "origin": {
-        "zh": "中国深圳",
-        "en": "Shenzhen, China"
-      },
-      "moq": {
-        "zh": "",
-        "en": ""
-      },
-      "featuresZh": [
-        "适配指定折叠屏机型",
-        "金属无边框视觉与磁吸结构",
-        "旋转支架便于横屏观看和视频通话",
-        "颜色、包装、Logo及材质可按订单需求评估"
-      ],
-      "featuresEn": [
-        "Designed for the specified foldable phone model",
-        "Metal frameless look and magnetic structure",
-        "Rotating stand for viewing and video calls",
-        "Color, packaging, logo and material options can be evaluated"
-      ],
-      "images": [],
-      "updatedAt": "2026-12-26"
-    }
-  ]
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Products | Yuanshou Digital</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui, sans-serif}
+body{background:#081020;color:#e6edf7;padding:20px;max-width:1300px;margin:0 auto}
+header{margin-bottom:24px}
+.top-info{color:#94a3b8;font-size:14px;margin-bottom:12px}
+.lang-bar{text-align:right;margin-bottom:10px}
+button.lang{padding:6px 12px;border:none;border-radius:6px;background:#1e293b;color:#fff;cursor:pointer;margin:0 3px}
+.search-bar{width:100%;padding:12px 16px;border-radius:12px;border:1px solid #2563eb40;background:#0b1528;color:#fff;font-size:15px;margin-bottom:16px}
+.filter-wrap{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.filter-btn{padding:7px 12px;border-radius:999px;border:none;background:#112240;color:#94a3b8;cursor:pointer}
+.filter-btn.active{background:#2563eb;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.card{background:#0b1528;border:1px solid #1e3a5f;border-radius:14px;overflow:hidden}
+.card-img-wrap{height:200px;background:#050c18;display:flex;align-items:center;justify-content:center;position:relative}
+.card-img{max-width:100%;max-height:100%;object-fit:contain}
+.badge-new{position:absolute;top:10px;right:10px;background:#ef4444;color:#fff;padding:3px 8px;border-radius:999px;font-size:12px;font-weight:bold}
+.card-body{padding:14px}
+.card-title{font-size:16px;font-weight:500;margin-bottom:8px}
+.card-sku{color:#64748b;font-size:13px;margin-bottom:6px}
+.card-date{color:#60a5fa;font-size:12px;margin-bottom:8px}
+.feat-list{list-style:none;margin:10px 0}
+.feat-list li{font-size:13px;color:#94a3b8;line-height:1.6}
+.error-box{background:#221018;border:1px solid #992b3b;color:#fecdd3;padding:16px;border-radius:12px;margin:20px 0}
+</style>
+</head>
+<body>
+<header>
+  <div class="lang-bar">
+    <button class="lang" id="btnZh">中文</button>
+    <button class="lang" id="btnEn">English</button>
+  </div>
+  <div class="top-info" id="updateInfo"></div>
+  <input class="search-bar" id="searchInput" placeholder="搜索型号、货号、材质或卖点...">
+  <div class="filter-wrap" id="filterWrap"></div>
+</header>
+
+<div id="container"></div>
+<div id="errorBox" class="error-box" style="display:none"></div>
+
+<script>
+const NEW_DAY = 45;
+let lang = "zh";
+let data = null;
+let activeCat = "all";
+
+// 语言切换
+document.getElementById("btnZh").onclick = ()=> setLang("zh");
+document.getElementById("btnEn").onclick = ()=> setLang("en");
+function setLang(l){lang=l;render();}
+
+// 加载 json
+async function loadData(){
+  try{
+    const res = await fetch("product-db.json");
+    if(!res.ok) throw new Error("文件读取失败");
+    data = await res.json();
+    render();
+  }catch(e){
+    showError("产品数据加载失败：" + e.message);
+  }
 }
+
+function showError(msg){
+  const box = document.getElementById("errorBox");
+  box.innerText = msg;
+  box.style.display = "block";
+}
+
+function isNew(dateStr){
+  if(!dateStr) return false;
+  const d = new Date(dateStr);
+  const now = new Date();
+  const diff = (now - d) / (1000 * 60 * 60 * 24);
+  return diff <= NEW_DAY && diff >= 0;
+}
+
+function getCategories(){
+  const cats = new Set();
+  data.products.forEach(p=>{
+    cats.add(JSON.stringify({zh:p.categoryZh,en:p.categoryEn}));
+  });
+  return Array.from(cats).map(s=>JSON.parse(s));
+}
+
+function buildFilter(){
+  const wrap = document.getElementById("filterWrap");
+  wrap.innerHTML = "";
+  const allBtn = document.createElement("button");
+  allBtn.className = "filter-btn active";
+  allBtn.innerText = lang==="zh" ? "全部" : "All";
+  allBtn.onclick = ()=>{activeCat="all";render();};
+  wrap.appendChild(allBtn);
+
+  getCategories().forEach(cat=>{
+    const btn = document.createElement("button");
+    btn.className = "filter-btn";
+    btn.innerText = lang==="zh" ? cat.zh : cat.en;
+    btn.dataset.catZh = cat.zh;
+    btn.onclick = ()=>{activeCat = cat.zh;render();};
+    wrap.appendChild(btn);
+  })
+}
+
+function getFiltered(){
+  const kw = document.getElementById("searchInput").value.trim().toLowerCase();
+  return data.products.filter(p=>{
+    const matchCat = activeCat === "all" || p.categoryZh === activeCat;
+    const txt = (p.sku + " " + p.titleZh + " " + p.titleEn + " " + (p.featuresZh||[]).join(" ")).toLowerCase();
+    const matchKw = kw === "" || txt.includes(kw);
+    return matchCat && matchKw;
+  })
+}
+
+function render(){
+  if(!data) return;
+  buildFilter();
+  // 更新顶部目录时间
+  const upText = lang==="zh"
+    ? `产品目录更新于：${data.meta.lastUpdated || "-"}`
+    : `Catalog updated: ${data.meta.lastUpdated || "-"}`;
+  document.getElementById("updateInfo").innerText = upText;
+
+  const container = document.getElementById("container");
+  container.innerHTML = "";
+  const list = getFiltered();
+
+  list.forEach(item=>{
+    const card = document.createElement("div");
+    card.className = "card";
+    const imgArr = item.images || [];
+    const imgUrl = imgArr.length
+      ? (data.meta.imageBase || "images/") + imgArr[0]
+      : "images/placeholder.jpg";
+
+    const title = lang==="zh" ? item.titleZh : item.titleEn;
+    const feat = lang==="zh" ? item.featuresZh : item.featuresEn;
+    const catName = lang==="zh" ? item.categoryZh : item.categoryEn;
+    const dateText = lang==="zh"
+      ? `更新：${item.updatedAt || "-"}`
+      : `Updated: ${item.updatedAt || "-"}`;
+    const isNewFlag = isNew(item.updatedAt);
+
+    card.innerHTML = `
+      <div class="card-img-wrap">
+        ${isNewFlag ? `<span class="badge-new">${lang==="zh"?"新品":"NEW"}</span>` : ""}
+        <img class="card-img" src="${imgUrl}" alt="${title}" onerror="this.src='images/placeholder.jpg'">
+      </div>
+      <div class="card-body">
+        <div class="card-sku">${item.sku || ""} | ${catName}</div>
+        <div class="card-title">${title}</div>
+        <div class="card-date">${dateText}</div>
+        <ul class="feat-list">
+          ${(feat||[]).map(f=>`<li>• ${f}</li>`).join("")}
+        </ul>
+      </div>
+    `;
+    container.appendChild(card);
+  })
+}
+
+// 搜索监听
+document.getElementById("searchInput").oninput = render;
+
+loadData();
+</script>
+</body>
+</html>
