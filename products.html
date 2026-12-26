@@ -1,699 +1,241 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>产品中心 | 元狩数码</title>
-  <meta name="description" content="Shenzhen Yuanshou Digital Co., Ltd. supplies AI smart glasses, phone cases, computer peripherals and related products.">
-
-  <script>
-    (function () {
-      var keys = ['yuanshou-site-language', 'siteLang'];
-      var lang = 'zh';
-      var q = new URLSearchParams(location.search).get('lang');
-      if (q === 'zh' || q === 'en') lang = q;
-      else {
-        try {
-          for (var i = 0; i < keys.length; i++) {
-            var saved = localStorage.getItem(keys[i]);
-            if (saved === 'zh' || saved === 'en') { lang = saved; break; }
-          }
-        } catch (e) {}
-        if (lang === 'zh' && (navigator.language || 'en').toLowerCase().indexOf('zh') !== 0) lang = 'en';
-      }
-      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
-      document.documentElement.dataset.lang = lang;
-    })();
-  </script>
-<style>
-    :root {
-      --bg: #07101f;
-      --bg-soft: #0c1a31;
-      --panel: rgba(15, 31, 58, .72);
-      --line: rgba(91, 196, 255, .18);
-      --cyan: #48c8ff;
-      --cyan-soft: #9be7ff;
-      --blue: #2f8fff;
-      --text: #e8f4ff;
-      --muted: #a9c2df;
-      --shadow: 0 18px 50px rgba(0, 0, 0, .32);
-      --radius: 18px;
-    }
-
-    * { box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      color: var(--text);
-      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
-      line-height: 1.65;
-      background:
-        radial-gradient(circle at 85% 0%, rgba(47, 143, 255, .18), transparent 32%),
-        radial-gradient(circle at 8% 28%, rgba(72, 200, 255, .10), transparent 30%),
-        var(--bg);
-      background-attachment: fixed;
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      background-image:
-        linear-gradient(rgba(91, 196, 255, .055) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(91, 196, 255, .055) 1px, transparent 1px);
-      background-size: 42px 42px;
-      mask-image: radial-gradient(circle at top, #000, transparent 76%);
-      -webkit-mask-image: radial-gradient(circle at top, #000, transparent 76%);
-    }
-
-    a { color: inherit; text-decoration: none; }
-    button, input { font: inherit; }
-
-    .container {
-      width: min(1180px, calc(100% - 36px));
-      margin: 0 auto;
-    }
-
-    .topbar {
-      color: #9db8d8;
-      font-size: 12px;
-      border-bottom: 1px solid rgba(91, 196, 255, .10);
-      background: rgba(4, 10, 22, .82);
-    }
-
-    .topbar .container {
-      min-height: 36px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding-top: 5px;
-      padding-bottom: 5px;
-      flex-wrap: wrap;
-    }
-
-    .topbar a:hover { color: var(--cyan-soft); }
-
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(7, 16, 31, .88);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .header-inner {
-      min-height: 76px;
-      display: flex;
-      align-items: center;
-      gap: clamp(16px, 3vw, 34px);
-    }
-
-    .brand {
-      flex: 0 0 auto;
-      display: inline-flex;
-      align-items: center;
-      gap: 11px;
-      font-size: clamp(19px, 2vw, 23px);
-      font-weight: 900;
-      letter-spacing: -.02em;
-      color: var(--cyan);
-      white-space: nowrap;
-      text-shadow: 0 0 22px rgba(72, 200, 255, .32);
-    }
-
-    .brand-mark {
-      width: 38px;
-      height: 38px;
-      display: grid;
-      place-items: center;
-      border-radius: 11px;
-      color: #04111f;
-      background: linear-gradient(135deg, var(--cyan), var(--blue));
-      box-shadow: 0 0 24px rgba(72, 200, 255, .35);
-    }
-
-    .main-nav {
-      flex: 1 1 auto;
-      min-width: 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-evenly;
-      gap: clamp(10px, 2.4vw, 42px);
-    }
-
-    .main-nav a {
-      position: relative;
-      padding: 27px 2px;
-      color: #c4d8f1;
-      font-size: 15px;
-      font-weight: 800;
-      white-space: nowrap;
-      transition: color .2s ease;
-    }
-
-    .main-nav a::after {
-      content: "";
-      position: absolute;
-      left: 50%;
-      bottom: 18px;
-      width: 0;
-      height: 2px;
-      border-radius: 99px;
-      background: linear-gradient(90deg, var(--cyan), var(--blue));
-      box-shadow: 0 0 12px var(--cyan);
-      transform: translateX(-50%);
-      transition: width .2s ease;
-    }
-
-    .main-nav a:hover,
-    .main-nav a.active { color: var(--cyan-soft); }
-    .main-nav a:hover::after,
-    .main-nav a.active::after { width: 72%; }
-
-    .lang-btn {
-      flex: 0 0 auto;
-      padding: 8px 14px;
-      border: 1px solid rgba(72, 200, 255, .55);
-      border-radius: 999px;
-      color: var(--cyan-soft);
-      background: rgba(72, 200, 255, .08);
-      font-weight: 900;
-      cursor: pointer;
-      transition: background .2s ease, box-shadow .2s ease;
-    }
-
-    .lang-btn:hover {
-      background: rgba(72, 200, 255, .16);
-      box-shadow: 0 0 20px rgba(72, 200, 255, .18);
-    }
-
-    .hero {
-      position: relative;
-      overflow: hidden;
-      padding: clamp(58px, 9vw, 96px) 0 72px;
-    }
-
-    .hero::after {
-      content: "";
-      position: absolute;
-      width: 520px;
-      height: 520px;
-      right: -180px;
-      top: -220px;
-      border: 1px solid rgba(72, 200, 255, .16);
-      border-radius: 50%;
-      box-shadow: inset 0 0 90px rgba(47, 143, 255, .10), 0 0 90px rgba(47, 143, 255, .10);
-      pointer-events: none;
-    }
-
-    .hero-grid {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      grid-template-columns: 1.08fr .92fr;
-      gap: 54px;
-      align-items: center;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin: 0 0 18px;
-      padding: 7px 13px;
-      border: 1px solid rgba(72, 200, 255, .28);
-      border-radius: 999px;
-      color: var(--cyan-soft);
-      background: rgba(72, 200, 255, .08);
-      font-size: 13px;
-      font-weight: 800;
-    }
-
-    .eyebrow::before {
-      content: "";
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--cyan);
-      box-shadow: 0 0 12px var(--cyan);
-    }
-
-    h1 {
-      margin: 0 0 18px;
-      max-width: 760px;
-      font-size: clamp(34px, 5vw, 58px);
-      line-height: 1.08;
-      letter-spacing: -.04em;
-      background: linear-gradient(90deg, #fff, #c8f1ff 48%, #b9c8ff);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .hero-lead {
-      max-width: 680px;
-      margin: 0 0 28px;
-      color: var(--muted);
-      font-size: clamp(15px, 1.7vw, 18px);
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 46px;
-      padding: 12px 22px;
-      border-radius: 999px;
-      border: 1px solid transparent;
-      font-weight: 900;
-      cursor: pointer;
-      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
-    }
-
-    .btn:hover { transform: translateY(-2px); }
-
-    .btn-primary {
-      color: #03111f;
-      background: linear-gradient(135deg, var(--cyan), var(--blue));
-      box-shadow: 0 14px 32px rgba(47, 143, 255, .28);
-    }
-
-    .btn-ghost {
-      color: var(--cyan-soft);
-      border-color: rgba(72, 200, 255, .32);
-      background: rgba(72, 200, 255, .07);
-    }
-
-    .hero-stats {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 13px;
-      margin: 38px 0 0;
-      padding: 0;
-    }
-
-    .stat {
-      padding: 16px 14px;
-      border: 1px solid var(--line);
-      border-radius: 15px;
-      background: rgba(15, 31, 58, .58);
-    }
-
-    .stat strong { display: block; color: #fff; font-size: 16px; }
-    .stat span { color: #8fa9ca; font-size: 12px; }
-
-    .inquiry-card {
-      padding: 30px;
-      border: 1px solid rgba(155, 231, 255, .24);
-      border-radius: 24px;
-      background:
-        radial-gradient(circle at 92% 0%, rgba(72, 200, 255, .16), transparent 34%),
-        linear-gradient(145deg, rgba(16, 36, 69, .94), rgba(7, 18, 38, .94));
-      box-shadow: var(--shadow);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .inquiry-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 44%;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--cyan), transparent);
-      animation: flow 3.2s linear infinite;
-    }
-
-    .inquiry-card h2 {
-      margin: 0 0 8px;
-      color: #fff;
-      font-size: 24px;
-      letter-spacing: -.02em;
-    }
-
-    .inquiry-card > p {
-      margin: 0 0 22px;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .check-list {
-      display: grid;
-      gap: 13px;
-      margin: 0 0 24px;
-      padding: 0;
-      list-style: none;
-    }
-
-    .check-list li {
-      display: flex;
-      gap: 10px;
-      color: #d1e3f8;
-      font-size: 14px;
-    }
-
-    .check {
-      flex: 0 0 22px;
-      width: 22px;
-      height: 22px;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      color: #03111f;
-      background: linear-gradient(135deg, var(--cyan), var(--blue));
-      font-weight: 900;
-      font-size: 12px;
-    }
-
-    .section { padding: 76px 0; }
-    .section-head { max-width: 780px; margin-bottom: 34px; }
-    .section-head h2 {
-      margin: 0 0 10px;
-      color: #fff;
-      font-size: clamp(28px, 3.4vw, 40px);
-      line-height: 1.15;
-      letter-spacing: -.03em;
-    }
-    .section-head p { margin: 0; color: var(--muted); }
-
-    .feature-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
-    }
-
-    .card {
-      padding: 25px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: linear-gradient(160deg, rgba(15, 31, 58, .82), rgba(8, 20, 41, .78));
-      box-shadow: 0 12px 34px rgba(0, 0, 0, .24);
-      transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-5px);
-      border-color: rgba(72, 200, 255, .48);
-      box-shadow: 0 22px 52px rgba(0, 0, 0, .34), 0 0 34px rgba(72, 200, 255, .10);
-    }
-
-    .number {
-      width: 38px;
-      height: 38px;
-      display: grid;
-      place-items: center;
-      margin-bottom: 16px;
-      border-radius: 12px;
-      color: #03111f;
-      background: linear-gradient(135deg, var(--cyan), #8b9dff);
-      font-weight: 900;
-    }
-
-    .card h3 { margin: 0 0 9px; color: #fff; font-size: 17px; }
-    .card p { margin: 0; color: var(--muted); font-size: 14px; }
-
-    .product-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
-      gap: 18px;
-    }
-
-    .product {
-      overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: linear-gradient(165deg, rgba(15, 31, 58, .88), rgba(8, 20, 41, .92));
-    }
-
-    .product-image {
-      height: 168px;
-      display: grid;
-      place-items: center;
-      color: rgba(155, 231, 255, .72);
-      background:
-        radial-gradient(circle at center, rgba(72, 200, 255, .20), transparent 58%),
-        linear-gradient(145deg, #0a1b36, #061124);
-      border-bottom: 1px solid var(--line);
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: .06em;
-      text-transform: uppercase;
-    }
-
-    .product-body { padding: 18px; }
-    .category {
-      margin: 0 0 7px;
-      color: var(--cyan);
-      font-size: 12px;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: .08em;
-    }
-    .product h3 { margin: 0 0 8px; color: #fff; font-size: 16px; }
-    .product-desc { margin: 0 0 15px; color: var(--muted); font-size: 13px; }
-    .product .btn { width: 100%; min-height: 40px; font-size: 13px; }
-
-    .process-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
-    }
-
-    .step {
-      position: relative;
-      padding: 24px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: rgba(15, 31, 58, .68);
-    }
-
-    .step span { color: var(--cyan); font-size: 12px; font-weight: 900; }
-    .step h3 { margin: 8px 0; color: #fff; font-size: 17px; }
-    .step p { margin: 0; color: var(--muted); font-size: 13px; }
-
-    .cta {
-      margin: 20px 0 78px;
-      padding: 46px;
-      border: 1px solid rgba(155, 231, 255, .24);
-      border-radius: 26px;
-      background:
-        radial-gradient(circle at 92% 8%, rgba(139, 157, 255, .32), transparent 32%),
-        radial-gradient(circle at 8% 92%, rgba(72, 200, 255, .20), transparent 34%),
-        linear-gradient(135deg, #08172f, #12315e 58%, #241b55);
-      display: grid;
-      grid-template-columns: 1.2fr .8fr;
-      gap: 34px;
-      align-items: center;
-    }
-
-    .cta h2 { margin: 0 0 10px; font-size: clamp(27px, 3vw, 38px); line-height: 1.14; color: #fff; }
-    .cta p { margin: 0; color: #c7d8ef; }
-    .cta-actions { display: grid; gap: 12px; }
-
-    footer {
-      border-top: 1px solid var(--line);
-      background: rgba(3, 8, 18, .9);
-      padding: 46px 0 28px;
-      color: #8fa9ca;
-    }
-
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1.3fr .8fr 1.2fr;
-      gap: 38px;
-      padding-bottom: 28px;
-      border-bottom: 1px solid rgba(91, 196, 255, .12);
-    }
-
-    footer h3 { margin: 0 0 14px; color: #fff; font-size: 16px; }
-    footer p, footer li { font-size: 14px; }
-    footer ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
-    footer a:hover { color: var(--cyan-soft); }
-    .copyright { padding-top: 22px; font-size: 12px; display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
-
-    @keyframes flow {
-      from { transform: translateX(-120%); }
-      to { transform: translateX(340%); }
-    }
-
-    @media (max-width: 980px) {
-      .hero-grid, .cta, .footer-grid { grid-template-columns: 1fr; }
-      .feature-grid, .process-grid { grid-template-columns: repeat(2, 1fr); }
-      .hero-stats { grid-template-columns: repeat(2, 1fr); }
-      .cta { padding: 34px 28px; }
-    }
-
-    @media (max-width: 760px) {
-      .topbar-location { display: none; }
-      .header-inner { flex-wrap: wrap; gap: 12px; padding: 12px 0; }
-      .brand { font-size: 19px; }
-      .lang-btn { margin-left: auto; }
-      .main-nav {
-        order: 3;
-        flex-basis: 100%;
-        justify-content: flex-start;
-        gap: 22px;
-        overflow-x: auto;
-        padding-bottom: 4px;
-      }
-      .main-nav a { padding: 10px 0; font-size: 14px; }
-      .main-nav a::after { bottom: 2px; }
-      .section { padding: 58px 0; }
-      .feature-grid, .process-grid { grid-template-columns: 1fr; }
-      .copyright { display: block; }
-    }
-
-    @media (max-width: 480px) {
-      .container { width: min(100% - 24px, 1180px); }
-      .hero { padding-top: 48px; }
-      .hero-actions .btn { width: 100%; }
-      .hero-stats { grid-template-columns: 1fr; }
-      .inquiry-card, .cta { padding: 26px 20px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
-      }
-    }
-  </style>
-<style>
-  .simple-hero { padding: clamp(58px, 9vw, 92px) 0 56px; text-align: center; }
-  .simple-hero .eyebrow { margin-left:auto; margin-right:auto; }
-  .simple-hero h1 { margin-left:auto; margin-right:auto; }
-  .simple-hero .hero-lead { margin-left:auto; margin-right:auto; }
-  .simple-hero .hero-actions { justify-content:center; }
-  .page-section { padding:24px 0 82px; }
-  .info-panel { max-width:900px; margin:0 auto; padding:clamp(26px,4vw,38px); border:1px solid rgba(155,231,255,.24); border-radius:24px; background:linear-gradient(145deg,rgba(16,36,69,.94),rgba(7,18,38,.94)); box-shadow:var(--shadow); }
-  .info-panel h2 { margin:0 0 16px; color:#fff; font-size:clamp(25px,3vw,34px); letter-spacing:-.03em; }
-  .info-panel p { color:var(--muted); line-height:1.8; margin:0 0 14px; }
-  .info-panel p:last-child { margin-bottom:0; }
-  .contact-list { display:grid; gap:14px; margin-top:22px; }
-  .contact-line { padding:16px 18px; border:1px solid var(--line); border-radius:15px; background:rgba(72,200,255,.06); color:#d7e7fb; }
-  .contact-line strong { color:var(--cyan-soft); display:block; margin-bottom:3px; font-size:13px; }
-  .contact-line a { color:var(--cyan-soft); word-break:break-word; }
-  .product-grid .card { min-height:210px; }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="title">Products | Yuanshou Digital</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Roboto, sans-serif;
+        }
+        body {
+            background: #0b1320;
+            color: #e4edf7;
+            background-image: radial-gradient(#102035 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            border-bottom: 1px solid rgba(80,160,255,0.2);
+        }
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #42a8ff;
+        }
+        .nav-links a {
+            color: #b8d4f5;
+            text-decoration: none;
+            margin-left: 24px;
+            transition: 0.2s;
+        }
+        .nav-links a:hover {
+            color: #42a8ff;
+        }
+        .lang-btn {
+            border: 1px solid #3888dd;
+            background: rgba(30,80,150,0.25);
+            color: #7fc8ff;
+            padding: 6px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+        }
+        .container {
+            padding: 60px 8%;
+        }
+        h1 {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 12px;
+            color: #fff;
+        }
+        .sub-desc {
+            text-align: center;
+            color: #9cb8d8;
+            margin-bottom: 48px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .grid-wrap {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+        .card {
+            background: rgba(20, 40, 70, 0.45);
+            border: 1px solid rgba(80,160,255,0.22);
+            border-radius: 18px;
+            overflow: hidden;
+            transition: 0.3s ease;
+        }
+        .card:hover {
+            border-color: #3898ff;
+            transform: translateY(-4px);
+            box-shadow: 0 0 30px rgba(50,140,255,0.15);
+        }
+        .card-img {
+            height: 180px;
+            background: linear-gradient(135deg, #103058, #0b2240);
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            color:#7fc8ff;
+            font-size:20px;
+        }
+        .card-body {
+            padding: 22px;
+        }
+        .card-body h3 {
+            margin-bottom: 10px;
+            color: #ffffff;
+        }
+        .card-body p {
+            color: #9cb8d8;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+        .note {
+            margin-top: 40px;
+            text-align: center;
+            padding: 24px;
+            border: 1px dashed rgba(60,150,255,0.35);
+            border-radius: 14px;
+            color: #b8d4f5;
+        }
+        footer {
+            margin-top: 60px;
+            text-align: center;
+            padding: 24px;
+            color: #7799bb;
+            font-size: 13px;
+            border-top: 1px solid rgba(80,160,255,0.15);
+        }
+    </style>
 </head>
 <body>
+    <nav>
+        <div class="logo">Yuanshou Digital</div>
+        <div class="nav-links">
+            <a href="index.html" data-i18n="navHome">Home</a>
+            <a href="products.html" data-i18n="navProduct">Products</a>
+            <a href="about.html" data-i18n="navAbout">About</a>
+            <a href="contact.html" data-i18n="navContact">Contact</a>
+        </div>
+        <button class="lang-btn" id="langSwitch">中文</button>
+    </nav>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="index.html"><span class="brand-mark">Y</span>Yuanshou Digital</a>
-      <nav class="main-nav" aria-label="Main navigation"><a href="index.html" data-i18n="nav_home">...</a>
-<a href="products.html" class="active" data-i18n="nav_products">...</a>
-<a href="about.html" data-i18n="nav_about">...</a>
-<a href="contact.html" data-i18n="nav_contact">...</a></nav>
-      <button class="lang-btn" id="langBtn" type="button">EN</button>
-    </div>
-  </header>
-<main>
-<section class="simple-hero"><div class="container"><h1 data-i18n="products_title"></h1><p class="hero-lead" data-i18n="products_lead"></p></div></section>
-<section class="page-section"><div class="container"><div class="feature-grid">
-<article class="card"><h3 data-i18n="product1_title"></h3><p data-i18n="product1_desc"></p><p style="margin-top:14px"><a class="btn btn-primary" href="contact.html" data-i18n="inquire"></a></p></article>
-<article class="card"><h3 data-i18n="product2_title"></h3><p data-i18n="product2_desc"></p><p style="margin-top:14px"><a class="btn btn-primary" href="contact.html" data-i18n="inquire"></a></p></article>
-<article class="card"><h3 data-i18n="product3_title"></h3><p data-i18n="product3_desc"></p><p style="margin-top:14px"><a class="btn btn-primary" href="contact.html" data-i18n="inquire"></a></p></article>
-<article class="card"><h3 data-i18n="product4_title"></h3><p data-i18n="product4_desc"></p><p style="margin-top:14px"><a class="btn btn-primary" href="contact.html" data-i18n="inquire"></a></p></article>
-</div></div></section></main>
-
-  <footer>
     <div class="container">
-      <div class="footer-grid">
-        <div>
-          <a class="brand" href="index.html"><span class="brand-mark">Y</span>Yuanshou Digital</a>
-          <p style="margin-top:16px" data-i18n="footer_intro"></p>
+        <h1 data-i18n="pageTitle">Our Products</h1>
+        <p class="sub-desc" data-i18n="pageDesc">We supply a wide range of 3C digital products and accessories, support sample order and small batch trial order.</p>
+
+        <div class="grid-wrap">
+            <div class="card">
+                <div class="card-img">AI Smart Glasses</div>
+                <div class="card-body">
+                    <h3 data-i18n="p1Title">AI Smart Glasses</h3>
+                    <p data-i18n="p1Desc">AI translation glasses, built-in camera, voice assistant, multi-scenario intelligent application, customized options available.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img">Phone & Tablet Cases</div>
+                <div class="card-body">
+                    <h3 data-i18n="p2Title">Phone & Tablet Accessories</h3>
+                    <p data-i18n="p2Desc">Protective cases for iPhone, Samsung, Google Pixel and tablets, including foldable series, magnetic & shockproof styles.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img">MacBook Accessories</div>
+                <div class="card-body">
+                    <h3 data-i18n="p3Title">MacBook Accessories</h3>
+                    <p data-i18n="p3Desc">Laptop protective covers, sleeves, screen protectors, suitable for different MacBook models.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img">Peripherals & Game</div>
+                <div class="card-body">
+                    <h3 data-i18n="p4Title">Keyboard, Mouse & Game Controllers</h3>
+                    <p data-i18n="p4Desc">Wired & wireless keyboards, mice, game controllers, multi-platform compatible for retail and distribution.</p>
+                </div>
+            </div>
         </div>
-        <div>
-          <h3 data-i18n="footer_links"></h3>
-          <ul>
-            <li><a href="index.html" data-i18n="nav_home"></a></li>
-            <li><a href="products.html" data-i18n="nav_products"></a></li>
-            <li><a href="about.html" data-i18n="nav_about"></a></li>
-            <li><a href="contact.html" data-i18n="nav_contact"></a></li>
-          </ul>
+
+        <div class="note">
+            <p data-i18n="noteText">No public price displayed. Send us your target model, quantity and customization request for quotation. Samples are available for evaluation.</p>
         </div>
-        <div>
-          <h3 data-i18n="footer_contact"></h3>
-          <ul>
-            <li>Shenzhen Yuanshou Digital Co., Ltd.</li>
-            <li data-i18n="footer_location"></li>
-            <li><a href="mailto:huangjian@yuanshoutrade.cn">huangjian@yuanshoutrade.cn</a></li>
-            <li><a href="mailto:jsjbindu276@gmail.com">jsjbindu276@gmail.com</a></li>
-            <li><a href="https://wa.me/8613418774716" target="_blank" rel="noopener noreferrer">WhatsApp / WeChat: +86 134 1877 4716</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="copyright">
-        <span>© 2026 Shenzhen Yuanshou Digital Co., Ltd.</span>
-        <span data-i18n="footer_note"></span>
-      </div>
     </div>
-  </footer>
 
-  <script>
-    (function () {
-      var STORAGE_KEYS = ['yuanshou-site-language', 'siteLang'];
-      var I18N = {"en": {"title_index": "Yuanshou Digital | Shenzhen 3C Accessories Supplier", "title_products": "Products | Yuanshou Digital", "title_about": "About Us | Yuanshou Digital", "title_contact": "Contact | Yuanshou Digital", "nav_home": "Home", "nav_products": "Products", "nav_about": "About Us", "nav_contact": "Contact", "footer_intro": "Shenzhen Yuanshou Digital Co., Ltd. supports global buyers with 3C accessories, smart-device peripherals and sourcing coordination.", "footer_links": "Quick Links", "footer_contact": "Contact", "footer_location": "Shenzhen, China", "footer_note": "Product images are placeholders until replaced with approved photos.", "button": "中文", "aria": "Switch to Chinese", "index_eyebrow": "Shenzhen 3C & Smart Accessories Sourcing", "index_title": "Shenzhen 3C Accessories Supplier", "index_lead": "We supply AI smart glasses, phone cases, computer peripherals and gaming accessories. Supported by the mature Shenzhen supply chain, we offer trial orders and new product development.", "cta_products": "View Products", "cta_quote": "Get Quote", "card1_title": "Shenzhen Industrial Cluster", "card1_desc": "Complete 3C supply chain resources for fast sampling and efficient product iteration.", "card2_title": "Flexible Order Mode", "card2_desc": "Small trial orders and mixed product orders are supported. Stable bulk supply can be arranged after cooperation is established.", "card3_title": "Wide Product Range", "card3_desc": "AI smart glasses, phone and tablet cases, MacBook accessories, keyboards, mice and game controllers.", "card4_title": "Inquiry Follow-up", "card4_desc": "Send us model, quantity, packaging and customization requirements for structured quotation support.", "products_title": "Products", "products_lead": "Representative categories for global distributors, retailers and brand owners.", "product1_title": "AI Smart Glasses", "product1_desc": "AI translation, photo and video recording in a lightweight design.", "product2_title": "Phone & Tablet Accessories", "product2_desc": "Protective cases and lens accessories for iPhone, Samsung, Google and other popular models.", "product3_title": "Keyboard, Mouse & Computer Peripherals", "product3_desc": "Wireless keyboards, mice, charging stands, hubs and other office and retail accessories.", "product4_title": "Game Controllers & Accessories", "product4_desc": "Mobile game controllers, storage and charging accessories. Compatibility is confirmed before ordering.", "inquire": "Inquire", "about_title": "About Us", "about_h2": "Shenzhen 3C Product Sourcing & Order Coordination", "about_p1": "Shenzhen Yuanshou Digital Co., Ltd. is based in Shenzhen. Leveraging the mature 3C industrial cluster, we provide product sourcing, sample coordination, custom packaging and order follow-up for global distributors, retailers and brands.", "about_p2": "We support small trial orders, mixed product ranges and fast iteration. After a stable cooperation relationship is established, bulk supply arrangements can be discussed further.", "about_p3": "Our product range covers smart glasses, AI translation devices, phone and tablet accessories, computer peripherals, game controllers and related categories.", "cta_send_inquiry": "Send Inquiry", "cta_view_products": "View Products", "contact_title": "Contact Us", "contact_lead": "If you have a product list, models, quantities, packaging or customization requirements, feel free to contact us.", "label_company": "Company", "label_location": "Location", "label_whatsapp": "WhatsApp / WeChat", "label_email_main": "Main email", "label_email_backup": "Backup email", "cta_email": "Send Email Inquiry", "cta_whatsapp": "Chat on WhatsApp"}, "zh": {"title_index": "元狩数码 | 深圳 3C 智能配件供应商", "title_products": "产品中心 | 元狩数码", "title_about": "关于我们 | 元狩数码", "title_contact": "联系我们 | 元狩数码", "nav_home": "首页", "nav_products": "产品", "nav_about": "关于我们", "nav_contact": "联系我们", "footer_intro": "深圳市元狩数码有限公司为全球买家提供3C配件、智能设备外设及采购协调服务。", "footer_links": "快速导航", "footer_contact": "联系方式", "footer_location": "中国深圳", "footer_note": "产品图片为占位图，后续将替换为经确认的实拍图。", "button": "EN", "aria": "Switch to English", "index_eyebrow": "深圳 3C 与智能配件采购服务", "index_title": "深圳 3C 智能配件供应商", "index_lead": "供应AI智能眼镜、手机壳、电脑配件、外设与游戏配件，依托深圳成熟供应链，支持小单试单与新品开发。", "cta_products": "浏览产品", "cta_quote": "获取报价", "card1_title": "深圳产业集群", "card1_desc": "完整3C供应链资源，打样快、新品迭代效率高。", "card2_title": "灵活订单模式", "card2_desc": "支持小批量试单、产品组合，建立信任后可稳定大批量供货。", "card3_title": "丰富产品品类", "card3_desc": "AI智能眼镜、手机平板保护壳、MacBook配件、键鼠、游戏手柄。", "card4_title": "询盘跟进", "card4_desc": "提供型号、数量、包装和定制需求，即可获得结构化报价沟通。", "products_title": "产品中心", "products_lead": "面向全球分销商、零售商和品牌方的代表性产品品类。", "product1_title": "AI智能眼镜", "product1_desc": "AI翻译、拍摄录像，轻量化设计。", "product2_title": "手机与平板配件", "product2_desc": "适配 iPhone、Samsung、Google 等主流机型的保护壳与镜头配件。", "product3_title": "键鼠与电脑外设", "product3_desc": "无线键鼠、充电支架、扩展配件等办公与零售产品。", "product4_title": "游戏手柄与配件", "product4_desc": "手游手柄、收纳与充电配件，具体兼容性下单前确认。", "inquire": "立即询盘", "about_title": "关于我们", "about_h2": "深圳 3C 产品寻源与订单协调", "about_p1": "深圳市元狩数码有限公司扎根深圳，依托成熟的 3C 产业集群，为全球分销商、零售商和品牌方提供产品寻源、样品协调、定制包装和订单跟进服务。", "about_p2": "我们支持小批量试单、产品组合和快速迭代。双方建立稳定合作关系后，可进一步沟通大批量供货安排。", "about_p3": "产品覆盖智能眼镜、AI 翻译设备、手机和平板保护配件、电脑外设、游戏手柄等品类。", "cta_send_inquiry": "发送询盘", "cta_view_products": "查看产品", "contact_title": "联系我们", "contact_lead": "如有产品清单、型号、数量、包装或定制需求，欢迎随时联系我们。", "label_company": "公司名称", "label_location": "地址", "label_whatsapp": "WhatsApp / 微信", "label_email_main": "主邮箱", "label_email_backup": "备用邮箱", "cta_email": "发送邮件询盘", "cta_whatsapp": "WhatsApp 沟通"}};
-      function getLang() {
-        var q = new URLSearchParams(location.search).get('lang');
-        if (q === 'zh' || q === 'en') return q;
-        try {
-          for (var i = 0; i < STORAGE_KEYS.length; i++) {
-            var saved = localStorage.getItem(STORAGE_KEYS[i]);
-            if (saved === 'zh' || saved === 'en') return saved;
-          }
-        } catch (e) {}
-        return (navigator.language || 'en').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en';
-      }
-      function saveLang(lang) {
-        try { STORAGE_KEYS.forEach(function (key) { localStorage.setItem(key, lang); }); } catch (e) {}
-      }
-      function applyLang(lang) {
-        var dict = I18N[lang] || I18N.en;
-        document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
-        document.documentElement.dataset.lang = lang;
-        var page = location.pathname.split('/').pop().replace('.html', '') || 'index';
-        var titleKey = 'title_' + (page === 'index' ? 'index' : page);
-        if (dict[titleKey]) document.title = dict[titleKey];
-        document.querySelectorAll('[data-i18n]').forEach(function (el) {
-          var key = el.getAttribute('data-i18n');
-          if (dict[key] !== undefined) el.textContent = dict[key];
-        });
-        var btn = document.getElementById('langBtn');
-        if (btn) {
-          btn.textContent = dict.button;
-          btn.setAttribute('aria-label', dict.aria);
+    <footer>
+        <p>© 2026 Shenzhen Yuanshou Digital Co., Ltd.</p>
+    </footer>
+
+<script>
+    const translations = {
+        en: {
+            title: "Products | Yuanshou Digital",
+            navHome: "Home",
+            navProduct: "Products",
+            navAbout: "About",
+            navContact: "Contact",
+            pageTitle: "Our Products",
+            pageDesc: "We supply a wide range of 3C digital products and accessories, support sample order and small batch trial order.",
+            p1Title: "AI Smart Glasses",
+            p1Desc: "AI translation glasses, built-in camera, voice assistant, multi-scenario intelligent application, customized options available.",
+            p2Title: "Phone & Tablet Accessories",
+            p2Desc: "Protective cases for iPhone, Samsung, Google Pixel and tablets, including foldable series, magnetic & shockproof styles.",
+            p3Title: "MacBook Accessories",
+            p3Desc: "Laptop protective covers, sleeves, screen protectors, suitable for different MacBook models.",
+            p4Title: "Keyboard, Mouse & Game Controllers",
+            p4Desc: "Wired & wireless keyboards, mice, game controllers, multi-platform compatible for retail and distribution.",
+            noteText: "No public price displayed. Send us your target model, quantity and customization request for quotation. Samples are available for evaluation."
+        },
+        zh: {
+            title: "产品 | 元狩数码",
+            navHome: "首页",
+            navProduct: "产品",
+            navAbout: "关于我们",
+            navContact: "联系我们",
+            pageTitle: "产品列表",
+            pageDesc: "我们提供丰富的3C数码产品及配件，支持样品、小批量试单。",
+            p1Title: "AI智能眼镜",
+            p1Desc: "AI翻译眼镜，内置摄像头、语音助手，多场景智能应用，支持定制。",
+            p2Title: "手机平板配件",
+            p2Desc: "iPhone、三星、Pixel、平板保护壳，包含折叠机型，磁吸、防摔等款式。",
+            p3Title: "MacBook配件",
+            p3Desc: "笔记本保护壳、内胆包、屏幕膜，适配各款MacBook。",
+            p4Title: "键鼠 & 游戏手柄",
+            p4Desc: "有线/无线键盘鼠标、游戏手柄，多平台兼容，适合分销零售。",
+            noteText: "网站不公开标价，请发送型号、数量、定制需求获取报价，支持样品评估。"
         }
-      }
-      var lang = getLang();
-      applyLang(lang);
-      var btn = document.getElementById('langBtn');
-      if (btn) btn.addEventListener('click', function () {
-        lang = lang === 'en' ? 'zh' : 'en';
-        saveLang(lang);
-        applyLang(lang);
-        var url = new URL(location.href);
-        url.searchParams.set('lang', lang);
-        history.replaceState(null, '', url.toString());
-      });
-    })();
-  </script>
+    };
 
+    let currentLang = localStorage.getItem("lang") || "en";
+    const btn = document.getElementById("langSwitch");
+
+    function applyLang(lang) {
+        const t = translations[lang];
+        document.querySelectorAll("[data-i18n]").forEach(el => {
+            const key = el.getAttribute("data-i18n");
+            el.innerText = t[key];
+        });
+        btn.innerText = lang === "en" ? "中文" : "EN";
+        localStorage.setItem("lang", lang);
+    }
+    applyLang(currentLang);
+
+    btn.onclick = () => {
+        currentLang = currentLang === "en" ? "zh" : "en";
+        applyLang(currentLang);
+    }
+</script>
 </body>
 </html>
