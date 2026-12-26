@@ -695,6 +695,12 @@
   .category-head h2 { margin:0; color:#fff; font-size:clamp(24px,2.5vw,32px); letter-spacing:-.03em; }
   .category-count { color:var(--muted); font-size:13px; white-space:nowrap; }
   .product-sku { color:var(--cyan-soft); font-size:12px; font-weight:900; letter-spacing:.04em; text-transform:uppercase; margin:0 0 8px; }
+  .product-meta-line { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:0 0 6px; }
+  .product-meta-line .product-sku { margin:0; }
+  .new-badge { display:inline-flex; align-items:center; padding:3px 8px; border-radius:999px; color:#052e16; background:linear-gradient(135deg,#86efac,#22c55e); font-size:10px; font-weight:950; letter-spacing:.08em; box-shadow:0 0 14px rgba(34,197,94,.28); }
+  .product-date { margin:0 0 9px; color:var(--muted); font-size:12px; line-height:1.45; }
+  .last-updated { margin:-8px 0 26px; color:var(--muted); font-size:13px; font-weight:700; }
+  .last-updated strong { color:var(--cyan-soft); font-weight:900; }
   .product-attrs { display:grid; gap:8px; margin:0 0 18px; padding:14px; border:1px solid rgba(91,196,255,.16); border-radius:15px; background:rgba(72,200,255,.055); }
   .attr-line { display:flex; gap:8px; font-size:13px; line-height:1.45; color:#c8daf1; }
   .attr-line strong { flex:0 0 auto; color:var(--cyan-soft); font-weight:900; }
@@ -729,6 +735,7 @@
         <p class="eyebrow" data-i18n="heroEyebrow"></p>
         <h1 data-i18n="heroTitle"></h1>
         <p class="hero-lead" data-i18n="heroLead"></p>
+        <p class="last-updated" id="lastUpdatedLine"></p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="contact.html" data-i18n="ctaInquiry"></a>
           <a class="btn btn-ghost" href="index.html" data-i18n="ctaHome"></a>
@@ -826,6 +833,21 @@
         });
       }
       function norm(value) { return String(value || '').toLowerCase().trim(); }
+
+      function formatDate(value) {
+        if (!value) return '';
+        var date = new Date(String(value).length === 10 ? value + 'T00:00:00' : value);
+        if (isNaN(date.getTime())) return esc(value);
+        return date.toLocaleDateString(state.lang === 'zh' ? 'zh-CN' : 'en-US', { year:'numeric', month:'short', day:'numeric' });
+      }
+      function isNewArrival(value) {
+        if (!value) return false;
+        var date = new Date(String(value).length === 10 ? value + 'T00:00:00' : value);
+        if (isNaN(date.getTime())) return false;
+        var days = (Date.now() - date.getTime()) / 86400000;
+        return days >= -1 && days <= 45;
+      }
+
       function imageUrl(file) {
         var base = state.db && state.db.meta && state.db.meta.imageBase ? state.db.meta.imageBase : 'images/';
         if (/^(https?:|data:|\/)/.test(file)) return file;
@@ -921,7 +943,11 @@
             '<span class="media-badge">' + esc(t(categoryName(p))) + '</span>' +
           '</div>' +
           '<div class="product-body">' +
-            (p.sku ? '<p class="product-sku">' + esc(p.sku) + '</p>' : '') +
+            '<div class="product-meta-line">' +
+              (p.sku ? '<p class="product-sku">' + esc(p.sku) + '</p>' : '') +
+              (isNewArrival(p.updatedAt) ? '<span class="new-badge">' + esc(UI_TEXT[state.lang].newArrival) + '</span>' : '') +
+            '</div>' +
+            (p.updatedAt ? '<p class="product-date">' + esc(UI_TEXT[state.lang].updatedLabel.replace('{date}', formatDate(p.updatedAt))) + '</p>' : '') +
             '<h3>' + esc(title) + '</h3>' +
             (summary ? '<p>' + esc(summary) + '</p>' : '') +
             (attrs ? '<div class="product-attrs">' + attrs + '</div>' : '') +
@@ -957,6 +983,10 @@
 
       function renderAll() {
         applyStatic();
+        var lastEl = document.getElementById('lastUpdatedLine');
+        if (lastEl && state.db && state.db.meta && state.db.meta.lastUpdated) {
+          lastEl.innerHTML = esc(UI_TEXT[state.lang].lastUpdatedLabel.replace('{date}', formatDate(state.db.meta.lastUpdated)));
+        }
         if (!state.db) return;
         var groups = getGroups();
         if (state.category !== 'all' && !groups.some(function (g) { return g.key === state.category; })) state.category = 'all';

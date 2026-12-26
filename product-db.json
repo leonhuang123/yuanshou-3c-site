@@ -2,7 +2,8 @@
   "meta": {
     "version": "2026-12-26",
     "imageBase": "images/",
-    "note": "Images are stored under images/. Each image path is relative to the images folder. Random filenames are allowed."
+    "note": "Images are stored under images/. Each image path is relative to the images folder. Random filenames are allowed.",
+    "lastUpdated": "2026-12-26"
   },
   "products": [
     {
@@ -39,7 +40,8 @@
       ],
       "images": [
         "GL-001/main.jpg"
-      ]
+      ],
+      "updatedAt": "2026-12-26"
     },
     {
       "sku": "PC-001",
@@ -73,7 +75,8 @@
         "Rotating stand for viewing and video calls",
         "Color, packaging, logo and material options can be evaluated"
       ],
-      "images": []
+      "images": [],
+      "updatedAt": "2026-12-26"
     }
   ]
 }
