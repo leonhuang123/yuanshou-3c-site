@@ -87,12 +87,12 @@
         }
         .card-img {
             height: 180px;
-            overflow:hidden;
+            overflow: hidden;
         }
         .card-img img {
-            width:100%;
-            height:100%;
-            object-fit:cover;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
         .card-body {
             padding: 22px;
@@ -139,9 +139,7 @@
     <div class="container">
         <h1 data-i18n="pageTitle">Our Products</h1>
         <p class="sub-desc" data-i18n="pageDesc">We supply a wide range of 3C digital products and accessories, support sample order and small batch trial order.</p>
-
         <div id="productContainer"></div>
-
         <div class="note">
             <p data-i18n="noteText">No public price displayed. Send us your target model, quantity and customization request for quotation. Samples are available for evaluation.</p>
         </div>
@@ -152,7 +150,6 @@
     </footer>
 
 <script>
-// ========== 产品数据区，以后上新只在这里加 ==========
 const productData = [
     {
         categoryEn: "AI Smart Glasses",
@@ -165,7 +162,6 @@ const productData = [
                 descEn: "800W HD camera, real-time AI translation, AI vision, open-ear audio, only 40g, hands-free capture, WiFi 6, customized options available.",
                 descZh: "800万高清摄像头、实时AI翻译、AI视觉、开放耳音频，仅40g，免手持拍摄，WiFi6，支持定制。"
             }
-            // 后续新增眼镜，直接复制上面这个对象，改图片、标题、描述即可
         ]
     },
     {
@@ -173,11 +169,11 @@ const productData = [
         categoryZh: "手机平板配件",
         items: [
             {
-                img: "images/placeholder.jpg",
+                img: "",
                 titleEn: "Phone & Tablet Protective Cases",
                 titleZh: "手机平板保护壳",
                 descEn: "Protective cases for iPhone, Samsung, Google Pixel and tablets, including foldable series, magnetic & shockproof styles.",
-                descZh: "iPhone、三星、Pixel、平板保护壳，包含折叠机型，磁吸、防摔等款式。"
+                descZh: "iPhone、三星、Pixel、平板保护壳，包含折叠机型，磁吸、防摔款式。"
             }
         ]
     },
@@ -186,7 +182,7 @@ const productData = [
         categoryZh: "MacBook 配件",
         items: [
             {
-                img: "images/placeholder.jpg",
+                img: "",
                 titleEn: "MacBook Protective Accessories",
                 titleZh: "MacBook 配件",
                 descEn: "Laptop protective covers, sleeves, screen protectors, suitable for different MacBook models.",
@@ -199,7 +195,7 @@ const productData = [
         categoryZh: "键鼠 & 游戏手柄",
         items: [
             {
-                img: "images/placeholder.jpg",
+                img: "",
                 titleEn: "Peripherals & Game Controllers",
                 titleZh: "外设与游戏手柄",
                 descEn: "Wired & wireless keyboards, mice, game controllers, multi-platform compatible for retail and distribution.",
@@ -209,7 +205,6 @@ const productData = [
     }
 ];
 
-// 基础页面文字翻译
 const baseText = {
     en: {
         title: "Products | Yuanshou Digital",
@@ -246,11 +241,10 @@ function renderProducts(lang) {
         cat.items.forEach(prod => {
             const title = lang === "en" ? prod.titleEn : prod.titleZh;
             const desc = lang === "en" ? prod.descEn : prod.descZh;
+            const imgTag = prod.img ? `<img src="${prod.img}" alt="${title}">` : "";
             container.innerHTML += `
                 <div class="card">
-                    <div class="card-img">
-                        <img src="${prod.img}" alt="${title}">
-                    </div>
+                    <div class="card-img">${imgTag}</div>
                     <div class="card-body">
                         <h3>${title}</h3>
                         <p>${desc}</p>
@@ -273,7 +267,6 @@ function applyLang(lang) {
     localStorage.setItem("lang", lang);
 }
 applyLang(currentLang);
-
 btn.onclick = () => {
     currentLang = currentLang === "en" ? "zh" : "en";
     applyLang(currentLang);
