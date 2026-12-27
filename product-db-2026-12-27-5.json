@@ -1,0 +1,82 @@
+{
+  "meta": {
+    "version": "2026-12-26",
+    "imageBase": "images/",
+    "note": "Images are stored under images/. Each image path is relative to the images folder. Random filenames are allowed.",
+    "lastUpdated": "2026-12-27",
+    "generatedAt": "2026-12-27T05:23:25.032Z",
+    "releaseNotes": "",
+    "changeLog": [
+      {
+        "date": "2026-12-26",
+        "action": "initialized",
+        "note": "初始产品目录：AI 智能眼镜与手机配件示例资料。"
+      },
+      {
+        "date": "2026-12-27",
+        "sku": "GL-001",
+        "action": "updated",
+        "note": "常规更新"
+      },
+      {
+        "date": "2026-12-27",
+        "sku": "GL-001",
+        "action": "updated",
+        "note": "常规更新"
+      }
+    ]
+  },
+  "products": [
+    {
+      "sku": "GL-001",
+      "category": "Smart Glasses",
+      "name_cn": "AI智能眼镜",
+      "name_en": "AI Smart Glasses",
+      "images": [
+        "images/1a4e1e74ecb02ef16b98a8605358e61c.jpg"
+      ],
+      "desc_cn": "1. 800W 高清第一视角拍摄，随手拍就是大片\n2. AI 实时翻译，与世界无障碍沟通\n3. AI 智能识图 + 语音助手，随身 AI 随时解疑\n4. 开放式双扬声器，通话音乐久戴不累\n5. 轻至 40g / 290mAh 长续航 / Type-C 快充",
+      "desc_en": "Smart glasses that see, hear, and think with you. Equipped with an 8MP HD camera, AI voice assistant, real-time translation, and open-ear dual speakers — all in a classic 40g D-frame you can wear every day. WiFi 6 & BLE 5.4 for fast wireless transfer to your phone. Eco-friendly materials, 290mAh battery keeps 92%–95% capacity after 500 cycles. Package includes: glasses, Type-C charging cable, user manual.",
+      "internal_note": "",
+      "createdAt": "2026-12-26",
+      "updatedAt": "2026-12-27T05:23:25.032Z"
+    },
+    {
+      "sku": "PC-001",
+      "categoryZh": "手机与平板配件",
+      "categoryEn": "Phone & Tablet Accessories",
+      "titleZh": "适用华为Pura X Max折叠屏手机壳金属无边框磁吸旋转支架",
+      "titleEn": "Metal Frameless Magnetic Rotating Stand Case for Huawei Pura X Max Foldable Phone",
+      "summaryZh": "示例产品资料：适用于指定折叠屏机型，包含磁吸、旋转支架和金属边框等卖点。材质、适配型号、包装和定制要求请以供应商确认及样品为准。",
+      "summaryEn": "Sample product data for a specified foldable phone model, with magnetic attachment, rotating stand and metal-frame highlights. Material, compatibility, packaging and customization are subject to supplier confirmation and samples.",
+      "material": {
+        "zh": "金属",
+        "en": "Metal"
+      },
+      "origin": {
+        "zh": "中国深圳",
+        "en": "Shenzhen, China"
+      },
+      "moq": {
+        "zh": "",
+        "en": ""
+      },
+      "featuresZh": [
+        "适配指定折叠屏机型",
+        "金属无边框视觉与磁吸结构",
+        "旋转支架便于横屏观看和视频通话",
+        "颜色、包装、Logo及材质可按订单需求评估"
+      ],
+      "featuresEn": [
+        "Designed for the specified foldable phone model",
+        "Metal frameless look and magnetic structure",
+        "Rotating stand for viewing and video calls",
+        "Color, packaging, logo and material options can be evaluated"
+      ],
+      "images": [],
+      "updatedAt": "2026-12-26",
+      "createdAt": "2026-12-26",
+      "versionNote": ""
+    }
+  ]
+}
