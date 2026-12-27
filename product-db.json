@@ -42,13 +42,13 @@
     {
       "sku": "GL-001",
       "category": "Smart Glasses",
-      "name_cn": "AI智能眼镜",
-      "name_en": "AI Smart Glasses",
+      "titleZh": "AI智能眼镜",
+      "titleEn": "AI Smart Glasses",
       "images": [
         "images/1a4e1e74ecb02ef16b98a8605358e61c.jpg"
       ],
-      "desc_cn": "1. 800W 高清第一视角拍摄，随手拍就是大片\n2. AI 实时翻译，与世界无障碍沟通\n3. AI 智能识图 + 语音助手，随身 AI 随时解疑\n4. 开放式双扬声器，通话音乐久戴不累\n5. 轻至 40g / 290mAh 长续航 / Type-C 快充",
-      "desc_en": "Smart glasses that see, hear, and think with you. Equipped with an 8MP HD camera, AI voice assistant, real-time translation, and open-ear dual speakers — all in a classic 40g D-frame you can wear every day. WiFi 6 & BLE 5.4 for fast wireless transfer to your phone. Eco-friendly materials, 290mAh battery keeps 92%–95% capacity after 500 cycles. Package includes: glasses, Type-C charging cable, user manual.",
+      "descZh": "1. 800W 高清第一视角拍摄，随手拍就是大片\n2. AI 实时翻译，与世界无障碍沟通\n3. AI 智能识图 + 语音助手，随身 AI 随时解疑\n4. 开放式双扬声器，通话音乐久戴不累\n5. 轻至 40g / 290mAh 长续航 / Type-C 快充",
+      "descEn": "Smart glasses that see, hear, and think with you. Equipped with an 8MP HD camera, AI voice assistant, real-time translation, and open-ear dual speakers — all in a classic 40g D-frame you can wear every day. WiFi 6 & BLE 5.4 for fast wireless transfer to your phone. Eco-friendly materials, 290mAh battery keeps 92%–95% capacity after 500 cycles. Package includes: glasses, Type-C charging cable, user manual.",
       "internal_note": "",
       "createdAt": "2026-12-26",
       "updatedAt": "2026-12-27T06:39:57.383Z"
