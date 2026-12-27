@@ -1,1049 +1,126 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>产品中心 | 元狩数码</title>
-  <meta name="description" content="Shenzhen Yuanshou Digital Co., Ltd. supplies AI smart glasses, phone cases, MacBook accessories, keyboards, mice, game controllers and related products.">
-  <script>
-    (function () {
-      var keys = ['yuanshou-site-language', 'siteLang'];
-      var lang = 'zh';
-      var q = new URLSearchParams(location.search).get('lang');
-      if (q === 'zh' || q === 'en') lang = q;
-      else {
-        try {
-          for (var i = 0; i < keys.length; i++) {
-            var saved = localStorage.getItem(keys[i]);
-            if (saved === 'zh' || saved === 'en') { lang = saved; break; }
-          }
-        } catch (e) {}
-        if (lang === 'zh' && (navigator.language || 'en').toLowerCase().indexOf('zh') !== 0) lang = 'en';
-      }
-      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
-      document.documentElement.dataset.lang = lang;
-    })();
-  </script>
-  <style>
-    :root {
-      --bg: #07101f;
-      --bg-soft: #0c1a31;
-      --panel: rgba(15, 31, 58, .72);
-      --line: rgba(91, 196, 255, .18);
-      --cyan: #48c8ff;
-      --cyan-soft: #9be7ff;
-      --blue: #2f8fff;
-      --text: #e8f4ff;
-      --muted: #a9c2df;
-      --shadow: 0 18px 50px rgba(0, 0, 0, .32);
-      --radius: 18px;
-    }
-
-    * { box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      color: var(--text);
-      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
-      line-height: 1.65;
-      background:
-        radial-gradient(circle at 85% 0%, rgba(47, 143, 255, .18), transparent 32%),
-        radial-gradient(circle at 8% 28%, rgba(72, 200, 255, .10), transparent 30%),
-        var(--bg);
-      background-attachment: fixed;
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      background-image:
-        linear-gradient(rgba(91, 196, 255, .055) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(91, 196, 255, .055) 1px, transparent 1px);
-      background-size: 42px 42px;
-      mask-image: radial-gradient(circle at top, #000, transparent 76%);
-      -webkit-mask-image: radial-gradient(circle at top, #000, transparent 76%);
-    }
-
-    a { color: inherit; text-decoration: none; }
-    button, input { font: inherit; }
-
-    .container {
-      width: min(1180px, calc(100% - 36px));
-      margin: 0 auto;
-    }
-
-    .topbar {
-      color: #9db8d8;
-      font-size: 12px;
-      border-bottom: 1px solid rgba(91, 196, 255, .10);
-      background: rgba(4, 10, 22, .82);
-    }
-
-    .topbar .container {
-      min-height: 36px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding-top: 5px;
-      padding-bottom: 5px;
-      flex-wrap: wrap;
-    }
-
-    .topbar a:hover { color: var(--cyan-soft); }
-
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(7, 16, 31, .88);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .header-inner {
-      min-height: 76px;
-      display: flex;
-      align-items: center;
-      gap: clamp(16px, 3vw, 34px);
-    }
-
-    .brand {
-      flex: 0 0 auto;
-      display: inline-flex;
-      align-items: center;
-      gap: 11px;
-      font-size: clamp(19px, 2vw, 23px);
-      font-weight: 900;
-      letter-spacing: -.02em;
-      color: var(--cyan);
-      white-space: nowrap;
-      text-shadow: 0 0 22px rgba(72, 200, 255, .32);
-    }
-
-    .brand-mark {
-      width: 38px;
-      height: 38px;
-      display: grid;
-      place-items: center;
-      border-radius: 11px;
-      color: #04111f;
-      background: linear-gradient(135deg, var(--cyan), var(--blue));
-      box-shadow: 0 0 24px rgba(72, 200, 255, .35);
-    }
-
-    .main-nav {
-      flex: 1 1 auto;
-      min-width: 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-evenly;
-      gap: clamp(10px, 2.4vw, 42px);
-    }
-
-    .main-nav a {
-      position: relative;
-      padding: 27px 2px;
-      color: #c4d8f1;
-      font-size: 15px;
-      font-weight: 800;
-      white-space: nowrap;
-      transition: color .2s ease;
-    }
-
-    .main-nav a::after {
-      content: "";
-      position: absolute;
-      left: 50%;
-      bottom: 18px;
-      width: 0;
-      height: 2px;
-      border-radius: 99px;
-      background: linear-gradient(90deg, var(--cyan), var(--blue));
-      box-shadow: 0 0 12px var(--cyan);
-      transform: translateX(-50%);
-      transition: width .2s ease;
-    }
-
-    .main-nav a:hover,
-    .main-nav a.active { color: var(--cyan-soft); }
-    .main-nav a:hover::after,
-    .main-nav a.active::after { width: 72%; }
-
-    .lang-btn {
-      flex: 0 0 auto;
-      padding: 8px 14px;
-      border: 1px solid rgba(72, 200, 255, .55);
-      border-radius: 999px;
-      color: var(--cyan-soft);
-      background: rgba(72, 200, 255, .08);
-      font-weight: 900;
-      cursor: pointer;
-      transition: background .2s ease, box-shadow .2s ease;
-    }
-
-    .lang-btn:hover {
-      background: rgba(72, 200, 255, .16);
-      box-shadow: 0 0 20px rgba(72, 200, 255, .18);
-    }
-
-    .hero {
-      position: relative;
-      overflow: hidden;
-      padding: clamp(58px, 9vw, 96px) 0 72px;
-    }
-
-    .hero::after {
-      content: "";
-      position: absolute;
-      width: 520px;
-      height: 520px;
-      right: -180px;
-      top: -220px;
-      border: 1px solid rgba(72, 200, 255, .16);
-      border-radius: 50%;
-      box-shadow: inset 0 0 90px rgba(47, 143, 255, .10), 0 0 90px rgba(47, 143, 255, .10);
-      pointer-events: none;
-    }
-
-    .hero-grid {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      grid-template-columns: 1.08fr .92fr;
-      gap: 54px;
-      align-items: center;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin: 0 0 18px;
-      padding: 7px 13px;
-      border: 1px solid rgba(72, 200, 255, .28);
-      border-radius: 999px;
-      color: var(--cyan-soft);
-      background: rgba(72, 200, 255, .08);
-      font-size: 13px;
-      font-weight: 800;
-    }
-
-    .eyebrow::before {
-      content: "";
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--cyan);
-      box-shadow: 0 0 12px var(--cyan);
-    }
-
-    h1 {
-      margin: 0 0 18px;
-      max-width: 760px;
-      font-size: clamp(34px, 5vw, 58px);
-      line-height: 1.08;
-      letter-spacing: -.04em;
-      background: linear-gradient(90deg, #fff, #c8f1ff 48%, #b9c8ff);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .hero-lead {
-      max-width: 680px;
-      margin: 0 0 28px;
-      color: var(--muted);
-      font-size: clamp(15px, 1.7vw, 18px);
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 46px;
-      padding: 12px 22px;
-      border-radius: 999px;
-      border: 1px solid transparent;
-      font-weight: 900;
-      cursor: pointer;
-      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
-    }
-
-    .btn:hover { transform: translateY(-2px); }
-
-    .btn-primary {
-      color: #03111f;
-      background: linear-gradient(135deg, var(--cyan), var(--blue));
-      box-shadow: 0 14px 32px rgba(47, 143, 255, .28);
-    }
-
-    .btn-ghost {
-      color: var(--cyan-soft);
-      border-color: rgba(72, 200, 255, .32);
-      background: rgba(72, 200, 255, .07);
-    }
-
-    .hero-stats {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 13px;
-      margin: 38px 0 0;
-      padding: 0;
-    }
-
-    .stat {
-      padding: 16px 14px;
-      border: 1px solid var(--line);
-      border-radius: 15px;
-      background: rgba(15, 31, 58, .58);
-    }
-
-    .stat strong { display: block; color: #fff; font-size: 16px; }
-    .stat span { color: #8fa9ca; font-size: 12px; }
-
-    .inquiry-card {
-      padding: 30px;
-      border: 1px solid rgba(155, 231, 255, .24);
-      border-radius: 24px;
-      background:
-        radial-gradient(circle at 92% 0%, rgba(72, 200, 255, .16), transparent 34%),
-        linear-gradient(145deg, rgba(16, 36, 69, .94), rgba(7, 18, 38, .94));
-      box-shadow: var(--shadow);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .inquiry-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 44%;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--cyan), transparent);
-      animation: flow 3.2s linear infinite;
-    }
-
-    .inquiry-card h2 {
-      margin: 0 0 8px;
-      color: #fff;
-      font-size: 24px;
-      letter-spacing: -.02em;
-    }
-
-    .inquiry-card > p {
-      margin: 0 0 22px;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .check-list {
-      display: grid;
-      gap: 13px;
-      margin: 0 0 24px;
-      padding: 0;
-      list-style: none;
-    }
-
-    .check-list li {
-      display: flex;
-      gap: 10px;
-      color: #d1e3f8;
-      font-size: 14px;
-    }
-
-    .check {
-      flex: 0 0 22px;
-      width: 22px;
-      height: 22px;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      color: #03111f;
-      background: linear-gradient(135deg, var(--cyan), var(--blue));
-      font-weight: 900;
-      font-size: 12px;
-    }
-
-    .section { padding: 76px 0; }
-    .section-head { max-width: 780px; margin-bottom: 34px; }
-    .section-head h2 {
-      margin: 0 0 10px;
-      color: #fff;
-      font-size: clamp(28px, 3.4vw, 40px);
-      line-height: 1.15;
-      letter-spacing: -.03em;
-    }
-    .section-head p { margin: 0; color: var(--muted); }
-
-    .feature-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
-    }
-
-    .card {
-      padding: 25px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: linear-gradient(160deg, rgba(15, 31, 58, .82), rgba(8, 20, 41, .78));
-      box-shadow: 0 12px 34px rgba(0, 0, 0, .24);
-      transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-5px);
-      border-color: rgba(72, 200, 255, .48);
-      box-shadow: 0 22px 52px rgba(0, 0, 0, .34), 0 0 34px rgba(72, 200, 255, .10);
-    }
-
-    .number {
-      width: 38px;
-      height: 38px;
-      display: grid;
-      place-items: center;
-      margin-bottom: 16px;
-      border-radius: 12px;
-      color: #03111f;
-      background: linear-gradient(135deg, var(--cyan), #8b9dff);
-      font-weight: 900;
-    }
-
-    .card h3 { margin: 0 0 9px; color: #fff; font-size: 17px; }
-    .card p { margin: 0; color: var(--muted); font-size: 14px; }
-
-    .product-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
-      gap: 18px;
-    }
-
-    .product {
-      overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: linear-gradient(165deg, rgba(15, 31, 58, .88), rgba(8, 20, 41, .92));
-    }
-
-    .product-image {
-      height: 168px;
-      display: grid;
-      place-items: center;
-      color: rgba(155, 231, 255, .72);
-      background:
-        radial-gradient(circle at center, rgba(72, 200, 255, .20), transparent 58%),
-        linear-gradient(145deg, #0a1b36, #061124);
-      border-bottom: 1px solid var(--line);
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: .06em;
-      text-transform: uppercase;
-    }
-
-    .product-body { padding: 18px; }
-    .category {
-      margin: 0 0 7px;
-      color: var(--cyan);
-      font-size: 12px;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: .08em;
-    }
-    .product h3 { margin: 0 0 8px; color: #fff; font-size: 16px; }
-    .product-desc { margin: 0 0 15px; color: var(--muted); font-size: 13px; }
-    .product .btn { width: 100%; min-height: 40px; font-size: 13px; }
-
-    .process-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
-    }
-
-    .step {
-      position: relative;
-      padding: 24px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: rgba(15, 31, 58, .68);
-    }
-
-    .step span { color: var(--cyan); font-size: 12px; font-weight: 900; }
-    .step h3 { margin: 8px 0; color: #fff; font-size: 17px; }
-    .step p { margin: 0; color: var(--muted); font-size: 13px; }
-
-    .cta {
-      margin: 20px 0 78px;
-      padding: 46px;
-      border: 1px solid rgba(155, 231, 255, .24);
-      border-radius: 26px;
-      background:
-        radial-gradient(circle at 92% 8%, rgba(139, 157, 255, .32), transparent 32%),
-        radial-gradient(circle at 8% 92%, rgba(72, 200, 255, .20), transparent 34%),
-        linear-gradient(135deg, #08172f, #12315e 58%, #241b55);
-      display: grid;
-      grid-template-columns: 1.2fr .8fr;
-      gap: 34px;
-      align-items: center;
-    }
-
-    .cta h2 { margin: 0 0 10px; font-size: clamp(27px, 3vw, 38px); line-height: 1.14; color: #fff; }
-    .cta p { margin: 0; color: #c7d8ef; }
-    .cta-actions { display: grid; gap: 12px; }
-
-    footer {
-      border-top: 1px solid var(--line);
-      background: rgba(3, 8, 18, .9);
-      padding: 46px 0 28px;
-      color: #8fa9ca;
-    }
-
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1.3fr .8fr 1.2fr;
-      gap: 38px;
-      padding-bottom: 28px;
-      border-bottom: 1px solid rgba(91, 196, 255, .12);
-    }
-
-    footer h3 { margin: 0 0 14px; color: #fff; font-size: 16px; }
-    footer p, footer li { font-size: 14px; }
-    footer ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
-    footer a:hover { color: var(--cyan-soft); }
-    .copyright { padding-top: 22px; font-size: 12px; display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
-
-    @keyframes flow {
-      from { transform: translateX(-120%); }
-      to { transform: translateX(340%); }
-    }
-
-    @media (max-width: 980px) {
-      .hero-grid, .cta, .footer-grid { grid-template-columns: 1fr; }
-      .feature-grid, .process-grid { grid-template-columns: repeat(2, 1fr); }
-      .hero-stats { grid-template-columns: repeat(2, 1fr); }
-      .cta { padding: 34px 28px; }
-    }
-
-    @media (max-width: 760px) {
-      .topbar-location { display: none; }
-      .header-inner { flex-wrap: wrap; gap: 12px; padding: 12px 0; }
-      .brand { font-size: 19px; }
-      .lang-btn { margin-left: auto; }
-      .main-nav {
-        order: 3;
-        flex-basis: 100%;
-        justify-content: flex-start;
-        gap: 22px;
-        overflow-x: auto;
-        padding-bottom: 4px;
-      }
-      .main-nav a { padding: 10px 0; font-size: 14px; }
-      .main-nav a::after { bottom: 2px; }
-      .section { padding: 58px 0; }
-      .feature-grid, .process-grid { grid-template-columns: 1fr; }
-      .copyright { display: block; }
-    }
-
-    @media (max-width: 480px) {
-      .container { width: min(100% - 24px, 1180px); }
-      .hero { padding-top: 48px; }
-      .hero-actions .btn { width: 100%; }
-      .hero-stats { grid-template-columns: 1fr; }
-      .inquiry-card, .cta { padding: 26px 20px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
-      }
-    }
-  
-  .catalog-section { padding: 18px 0 90px; }
-  .catalog-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px; }
-  .product-card {
-    display:flex; flex-direction:column; overflow:hidden;
-    border:1px solid rgba(91,196,255,.20); border-radius:24px;
-    background:linear-gradient(150deg,rgba(16,38,72,.92),rgba(7,18,38,.96));
-    box-shadow:var(--shadow); transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
-  }
-  .product-card:hover { transform:translateY(-5px); border-color:rgba(103,232,249,.55); box-shadow:0 24px 70px rgba(0,0,0,.42),0 0 34px rgba(72,200,255,.12); }
-  .product-media { position:relative; aspect-ratio:4/3; overflow:hidden; background:#081426; border-bottom:1px solid rgba(91,196,255,.16); }
-  .product-media img { position:absolute; inset:0; width:100%; height:100%; padding:14px; object-fit:contain; object-position:center; }
-  .media-fallback { display:none; position:absolute; inset:0; place-items:center; padding:34px; background:radial-gradient(circle at center,rgba(31,93,159,.22),rgba(5,13,29,.98)); }
-  .product-media.has-error .media-fallback { display:grid; }
-  .media-fallback svg { width:min(58%,300px); height:auto; opacity:.72; filter:drop-shadow(0 0 20px rgba(72,200,255,.22)); }
-  .media-badge { display:none; position:absolute; left:16px; top:16px; z-index:2; padding:7px 12px; border-radius:999px; color:#dff8ff; background:rgba(4,16,34,.72); border:1px solid rgba(103,232,249,.34); backdrop-filter:blur(10px); font-size:12px; font-weight:900; letter-spacing:.02em; }
-  .product-body { display:flex; flex:1; flex-direction:column; padding:26px; }
-  .product-body h3 { margin:0 0 10px; color:#fff; font-size:clamp(22px,2.2vw,28px); letter-spacing:-.025em; }
-  .product-body > p { margin:0 0 16px; color:var(--muted); line-height:1.75; font-size:14.5px; }
-  .product-bullets { list-style:none; margin:0 0 24px; padding:0; display:grid; gap:10px; }
-  .product-bullets li { position:relative; padding-left:22px; color:#c8daf1; font-size:14px; line-height:1.58; }
-  .product-bullets li::before { content:""; position:absolute; left:0; top:.62em; width:8px; height:8px; border-radius:50%; background:linear-gradient(135deg,var(--cyan),#a78bfa); box-shadow:0 0 10px rgba(103,232,249,.8); }
-  .product-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:auto; }
-  .product-actions .btn { padding:11px 18px; font-size:14px; }
-  .catalog-note { margin-top:34px; display:flex; align-items:center; justify-content:space-between; gap:28px; padding:clamp(26px,4vw,38px); border:1px solid rgba(103,232,249,.25); border-radius:26px; background:linear-gradient(135deg,rgba(15,42,78,.92),rgba(10,20,43,.94)); box-shadow:var(--shadow); }
-  .catalog-note h2 { margin:0 0 10px; color:#fff; font-size:clamp(23px,2.5vw,32px); letter-spacing:-.03em; }
-  .catalog-note p { margin:0; color:var(--muted); line-height:1.75; max-width:780px; }
-  .catalog-note .hero-actions { flex:0 0 auto; justify-content:flex-end; }
-  @media (max-width:900px) { .catalog-grid { grid-template-columns:1fr; } .catalog-note { flex-direction:column; align-items:flex-start; } .catalog-note .hero-actions { justify-content:flex-start; } }
-  @media (max-width:560px) { .product-body { padding:22px; } .product-actions .btn { width:100%; text-align:center; } }
-
-
-  .catalog-section { padding: 18px 0 90px; }
-  .catalog-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px; }
-  .product-card {
-    display:flex; flex-direction:column; overflow:hidden;
-    border:1px solid rgba(91,196,255,.20); border-radius:24px;
-    background:linear-gradient(150deg,rgba(16,38,72,.92),rgba(7,18,38,.96));
-    box-shadow:var(--shadow); transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
-  }
-  .product-card:hover { transform:translateY(-5px); border-color:rgba(103,232,249,.55); box-shadow:0 24px 70px rgba(0,0,0,.42),0 0 34px rgba(72,200,255,.12); }
-  .product-media { position:relative; aspect-ratio:4/3; overflow:hidden; background:#081426; border-bottom:1px solid rgba(91,196,255,.16); }
-  .product-media img { position:absolute; inset:0; width:100%; height:100%; padding:14px; object-fit:contain; object-position:center; }
-  .media-fallback { display:none; position:absolute; inset:0; place-items:center; padding:34px; background:radial-gradient(circle at center,rgba(31,93,159,.22),rgba(5,13,29,.98)); }
-  .product-media.has-error .media-fallback { display:grid; }
-  .media-fallback svg { width:min(58%,300px); height:auto; opacity:.72; filter:drop-shadow(0 0 20px rgba(72,200,255,.22)); }
-  .media-badge { display:none; position:absolute; left:16px; top:16px; z-index:2; padding:7px 12px; border-radius:999px; color:#dff8ff; background:rgba(4,16,34,.72); border:1px solid rgba(103,232,249,.34); backdrop-filter:blur(10px); font-size:12px; font-weight:900; letter-spacing:.02em; }
-  .product-body { display:flex; flex:1; flex-direction:column; padding:26px; }
-  .product-body h3 { margin:0 0 10px; color:#fff; font-size:clamp(22px,2.2vw,28px); letter-spacing:-.025em; }
-  .product-body > p { margin:0 0 16px; color:var(--muted); line-height:1.75; font-size:14.5px; }
-  .product-bullets { list-style:none; margin:0 0 24px; padding:0; display:grid; gap:10px; }
-  .product-bullets li { position:relative; padding-left:22px; color:#c8daf1; font-size:14px; line-height:1.58; }
-  .product-bullets li::before { content:""; position:absolute; left:0; top:.62em; width:8px; height:8px; border-radius:50%; background:linear-gradient(135deg,var(--cyan),#a78bfa); box-shadow:0 0 10px rgba(103,232,249,.8); }
-  .product-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:auto; }
-  .product-actions .btn { padding:11px 18px; font-size:14px; }
-  .catalog-note { margin-top:34px; display:flex; align-items:center; justify-content:space-between; gap:28px; padding:clamp(26px,4vw,38px); border:1px solid rgba(103,232,249,.25); border-radius:26px; background:linear-gradient(135deg,rgba(15,42,78,.92),rgba(10,20,43,.94)); box-shadow:var(--shadow); }
-  .catalog-note h2 { margin:0 0 10px; color:#fff; font-size:clamp(23px,2.5vw,32px); letter-spacing:-.03em; }
-  .catalog-note p { margin:0; color:var(--muted); line-height:1.75; max-width:780px; }
-  .catalog-note .hero-actions { flex:0 0 auto; justify-content:flex-end; }
-  @media (max-width:900px) { .catalog-grid { grid-template-columns:1fr; } .catalog-note { flex-direction:column; align-items:flex-start; } .catalog-note .hero-actions { justify-content:flex-start; } }
-  @media (max-width:560px) { .product-body { padding:22px; } .product-actions .btn { width:100%; text-align:center; } }
-
-
-  .catalog-toolbar { display:flex; flex-direction:column; gap:16px; margin:8px 0 24px; }
-  .search-box { position:relative; flex:0 0 100%; width:100%; }
-  .search-box input {
-    width:100%; padding:14px 18px 14px 46px; border:1px solid rgba(91,196,255,.24);
-    border-radius:999px; color:var(--text); background:rgba(7,18,38,.82); outline:none;
-  }
-  .search-box input:focus { border-color:rgba(103,232,249,.65); box-shadow:0 0 0 4px rgba(72,200,255,.10); }
-  .search-box::before {
-    content:""; position:absolute; left:18px; top:50%; width:15px; height:15px;
-    border:2px solid var(--cyan-soft); border-radius:50%; transform:translateY(-50%); opacity:.8;
-  }
-  .search-box::after {
-    content:""; position:absolute; left:32px; top:58%; width:7px; height:2px;
-    background:var(--cyan-soft); border-radius:2px; transform:rotate(45deg); opacity:.8;
-  }
-  .filter-row { display:flex; flex-wrap:wrap; gap:10px; }
-  .chip {
-    padding:9px 15px; border-radius:999px; border:1px solid rgba(91,196,255,.22);
-    color:var(--muted); background:rgba(15,31,58,.58); font-weight:800; font-size:13px; cursor:pointer;
-    transition:.2s ease;
-  }
-  .chip:hover { color:var(--cyan-soft); border-color:rgba(103,232,249,.48); }
-  .chip.active { color:#04111f; background:linear-gradient(135deg,#67e8f9,#38bdf8); border-color:transparent; box-shadow:0 8px 24px rgba(56,189,248,.22); }
-  .category-block { margin-bottom:48px; scroll-margin-top:100px; }
-  .category-head { display:flex; align-items:baseline; justify-content:space-between; gap:16px; margin:0 0 18px; }
-  .category-head h2 { margin:0; color:#fff; font-size:clamp(24px,2.5vw,32px); letter-spacing:-.03em; }
-  .category-count { color:var(--muted); font-size:13px; white-space:nowrap; }
-  .product-features { list-style:none; padding:0; margin:0 0 24px; display:grid; gap:9px; }
-  .product-features li { position:relative; padding-left:21px; color:#c8daf1; font-size:13.5px; line-height:1.55; }
-  .product-features li::before {
-    content:""; position:absolute; left:0; top:.62em; width:7px; height:7px; border-radius:50%;
-    background:linear-gradient(135deg,#67e8f9,#a78bfa); box-shadow:0 0 9px rgba(103,232,249,.75);
-  }
-  .media-fallback.is-empty { display:grid; }
-  .product-media.is-empty { aspect-ratio:16/9; }
-  .media-fallback svg { width:min(46%,180px); height:auto; opacity:.48; }
-  .empty-state {
-    display:none; text-align:center; padding:54px 24px; border:1px dashed rgba(91,196,255,.28);
-    border-radius:22px; color:var(--muted); background:rgba(15,31,58,.38);
-  }
-  .empty-state.show { display:block; }
-  .empty-state h3 { color:#fff; margin:0 0 8px; }
-  @media (max-width:640px) {
-    .category-head { flex-direction:column; gap:4px; }
-    .product-actions .btn { width:100%; text-align:center; }
-  }
-
-  .catalog-toolbar { display:flex; flex-direction:column; gap:16px; margin:8px 0 24px; }
-  .search-box { position:relative; flex:0 0 100%; width:100%; }
-  .search-box input { width:100%; padding:14px 18px 14px 46px; border:1px solid rgba(91,196,255,.24); border-radius:999px; color:var(--text); background:rgba(7,18,38,.82); outline:none; }
-  .search-box input:focus { border-color:rgba(103,232,249,.65); box-shadow:0 0 0 4px rgba(72,200,255,.10); }
-  .search-box::before { content:""; position:absolute; left:18px; top:50%; width:15px; height:15px; border:2px solid var(--cyan-soft); border-radius:50%; transform:translateY(-50%); opacity:.8; }
-  .search-box::after { content:""; position:absolute; left:32px; top:58%; width:7px; height:2px; background:var(--cyan-soft); border-radius:2px; transform:rotate(45deg); opacity:.8; }
-  .filter-row { display:flex; flex-wrap:wrap; gap:10px; }
-  .chip { padding:9px 15px; border-radius:999px; border:1px solid rgba(91,196,255,.22); color:var(--muted); background:rgba(15,31,58,.58); font-weight:800; font-size:13px; cursor:pointer; }
-  .chip:hover { color:var(--cyan-soft); border-color:rgba(103,232,249,.48); }
-  .chip.active { color:#04111f; background:linear-gradient(135deg,#67e8f9,#38bdf8); border-color:transparent; box-shadow:0 8px 24px rgba(56,189,248,.22); }
-  .category-block { margin-bottom:48px; }
-  .category-head { display:flex; align-items:baseline; justify-content:space-between; gap:16px; margin:0 0 18px; }
-  .category-head h2 { margin:0; color:#fff; font-size:clamp(24px,2.5vw,32px); letter-spacing:-.03em; }
-  .category-count { color:var(--muted); font-size:13px; white-space:nowrap; }
-  .product-sku { color:var(--cyan-soft); font-size:12px; font-weight:900; letter-spacing:.04em; text-transform:uppercase; margin:0 0 8px; }
-  .product-meta-line { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:0 0 6px; }
-  .product-meta-line .product-sku { margin:0; }
-  .new-badge { display:inline-flex; align-items:center; padding:3px 8px; border-radius:999px; color:#052e16; background:linear-gradient(135deg,#86efac,#22c55e); font-size:10px; font-weight:950; letter-spacing:.08em; box-shadow:0 0 14px rgba(34,197,94,.28); }
-  .product-date { margin:0 0 9px; color:var(--muted); font-size:12px; line-height:1.45; }
-  .last-updated { margin:-8px 0 26px; color:var(--muted); font-size:13px; font-weight:700; }
-  .last-updated strong { color:var(--cyan-soft); font-weight:900; }
-  .product-attrs { display:grid; gap:8px; margin:0 0 18px; padding:14px; border:1px solid rgba(91,196,255,.16); border-radius:15px; background:rgba(72,200,255,.055); }
-  .attr-line { display:flex; gap:8px; font-size:13px; line-height:1.45; color:#c8daf1; }
-  .attr-line strong { flex:0 0 auto; color:var(--cyan-soft); font-weight:900; }
-  .product-features { list-style:none; padding:0; margin:0 0 24px; display:grid; gap:9px; }
-  .product-features li { position:relative; padding-left:21px; color:#c8daf1; font-size:13.5px; line-height:1.55; }
-  .product-features li::before { content:""; position:absolute; left:0; top:.62em; width:7px; height:7px; border-radius:50%; background:linear-gradient(135deg,#67e8f9,#a78bfa); box-shadow:0 0 9px rgba(103,232,249,.75); }
-  .media-fallback.is-empty { display:grid; }
-  .product-media.is-empty { aspect-ratio:16/9; }
-  .media-fallback svg { width:min(46%,180px); height:auto; opacity:.48; }
-  .empty-state { display:none; text-align:center; padding:54px 24px; border:1px dashed rgba(91,196,255,.28); border-radius:22px; color:var(--muted); background:rgba(15,31,58,.38); }
-  .empty-state.show { display:block; }
-  .empty-state h3 { color:#fff; margin:0 0 8px; }
-  .data-error { display:none; margin:24px auto 0; max-width:860px; padding:22px; border:1px solid rgba(255,154,154,.35); border-radius:18px; color:#ffd7d7; background:rgba(92,28,28,.22); line-height:1.7; }
-  .data-error.show { display:block; }
-  @media (max-width:640px) { .category-head { flex-direction:column; gap:4px; } .product-actions .btn { width:100%; text-align:center; } }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Products | Yuanshu Digital</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+body{background:#080c18;color:#e6edf7;padding:0}
+header{background:rgba(16,24,40,0.85);backdrop-filter:blur(10px);padding:1rem 5%;position:sticky;top:0;z-index:99}
+nav{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.nav-links{display:flex;gap:2rem;align-items:center}
+.nav-links a{color:#b8c7e0;text-decoration:none;font-weight:500;transition:0.2s}
+.nav-links a:hover{color:#60a5fa}
+.nav-links a.active{color:#38bdf8}
+.lang-btn{padding:0.4rem 0.8rem;border:1px solid #38bdf8;border-radius:6px;background:transparent;color:#38bdf8;cursor:pointer}
+.container{width:92%;max-width:1200px;margin:2rem auto}
+.filter-bar{display:flex;gap:0.8rem;flex-wrap:wrap;margin-bottom:2rem}
+.filter-btn{padding:0.5rem 1rem;border-radius:999px;border:none;background:#142038;color:#c9d8f0;cursor:pointer}
+.filter-btn.active{background:#38bdf8;color:#080c18}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem}
+.card{background:rgba(20,32,56,0.7);border:1px solid rgba(56,189,248,0.15);border-radius:16px;overflow:hidden}
+.card img{width:100%;height:220px;object-fit:cover}
+.card-body{padding:1rem}
+.sku-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:0.6rem}
+.sku{color:#94a3b8;font-size:0.9rem}
+.new-tag{background:#22c55e;color:#fff;padding:0.15rem 0.5rem;border-radius:999px;font-size:0.75rem}
+.title{font-size:1.1rem;font-weight:600;margin-bottom:0.6rem;color:#f0f7ff}
+.desc{color:#b8c7e0;font-size:0.9rem;line-height:1.6;margin-bottom:1rem}
+.date{color:#64748b;font-size:0.8rem;margin-bottom:1rem}
+.btns{display:flex;gap:0.6rem;flex-wrap:wrap}
+.btns button{flex:1;padding:0.6rem;border-radius:8px;border:none;font-weight:500;cursor:pointer}
+.inquire{background:#38bdf8;color:#080c18}
+.quote{background:#142038;color:#e6edf7;border:1px solid #38bdf8}
 </style>
 </head>
 <body>
-<header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="index.html"><span class="brand-mark">Y</span>Yuanshou Digital</a>
-      <nav class="main-nav" aria-label="Main navigation"><a href="index.html" data-i18n="navHome">...</a>
-<a href="products.html" class="active" data-i18n="navProducts">...</a>
-<a href="about.html" data-i18n="navAbout">...</a>
-<a href="contact.html" data-i18n="navContact">...</a></nav>
-      <button class="lang-btn" id="langBtn" type="button">EN</button>
+<header>
+  <nav>
+    <div>Yuanshu Digital</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="products.html" class="active">Products</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <button class="lang-btn" id="langSwitch">EN</button>
     </div>
-  </header>
+  </nav>
+</header>
+<div class="container">
+  <div class="filter-bar" id="filterWrap"></div>
+  <div class="grid" id="productWrap"></div>
+</div>
 
-  <main>
-    <section class="simple-hero">
-      <div class="container">
-        <p class="eyebrow" data-i18n="heroEyebrow"></p>
-        <h1 data-i18n="heroTitle"></h1>
-        <p class="hero-lead" data-i18n="heroLead"></p>
-        <p class="last-updated" id="lastUpdatedLine"></p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="contact.html" data-i18n="ctaInquiry"></a>
-          <a class="btn btn-ghost" href="index.html" data-i18n="ctaHome"></a>
-        </div>
-      </div>
-    </section>
-    <section class="catalog-section">
-      <div class="container">
-        <div class="catalog-toolbar">
-          <div class="search-box">
-            <input id="productSearch" type="search" data-i18n-placeholder="searchPlaceholder" autocomplete="off">
+<script>
+let lang = "zh";
+const langSwitchBtn = document.getElementById("langSwitch");
+langSwitchBtn.onclick = () => {
+  lang = lang === "zh" ? "en" : "zh";
+  langSwitchBtn.innerText = lang === "zh" ? "EN" : "CN";
+  renderProducts();
+};
+
+let productList = [];
+let categories = new Set();
+
+async function loadData(){
+  const res = await fetch("product-db.json");
+  productList = await res.json();
+  productList = productList.products;
+  productList.forEach(p => categories.add(p.category));
+  renderFilter();
+  renderProducts();
+}
+
+function renderFilter(){
+  const wrap = document.getElementById("filterWrap");
+  wrap.innerHTML = `<button class="filter-btn active" data-cat="all">All</button>`;
+  categories.forEach(cat=>{
+    wrap.innerHTML += `<button class="filter-btn" data-cat="${cat}">${cat}</button>`;
+  });
+  wrap.querySelectorAll(".filter-btn").forEach(btn=>{
+    btn.onclick = ()=>{
+      wrap.querySelectorAll(".filter-btn").forEach(b=>b.classList.remove("active"));
+      btn.classList.add("active");
+      renderProducts(btn.dataset.cat);
+    }
+  })
+}
+
+function renderProducts(selectCat="all"){
+  const wrap = document.getElementById("productWrap");
+  wrap.innerHTML = "";
+  const now = new Date();
+  productList.forEach(item=>{
+    if(selectCat !== "all" && item.category !== selectCat) return;
+    const title = lang === "zh" ? item.titleZh : item.titleEn;
+    const descRaw = lang === "zh" ? item.descZh : item.descEn;
+    const desc = descRaw.replace(/\n/g, "<br>");
+    const isNew = new Date(item.updatedAt) > new Date(now - 7*24*60*60*1000);
+    const img = item.images?.[0] || "";
+    wrap.innerHTML += `
+      <div class="card">
+        <img src="${img}" alt="${title}">
+        <div class="card-body">
+          <div class="sku-row">
+            <span class="sku">${item.sku}</span>
+            ${isNew ? `<span class="new-tag">NEW</span>` : ""}
           </div>
-          <div class="filter-row" id="filterRow"></div>
-        </div>
-        <div id="catalogRoot"></div>
-        <div class="empty-state" id="emptyState">
-          <h3 data-i18n="emptyTitle"></h3>
-          <p data-i18n="emptyDesc"></p>
-        </div>
-        <div class="data-error" id="dataError"></div>
-        <div class="catalog-note">
-          <div>
-            <h2 data-i18n="sampleTitle"></h2>
-            <p data-i18n="sampleDesc"></p>
-          </div>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="contact.html" data-i18n="sendRequirements"></a>
-            <a class="btn btn-ghost" href="mailto:huangjian@yuanshoutrade.cn?subject=Sample%20Request" data-i18n="requestSample"></a>
+          <div class="title">${title}</div>
+          <div class="desc">${desc}</div>
+          <div class="date">Updated: ${new Date(item.updatedAt).toLocaleDateString()}</div>
+          <div class="btns">
+            <button class="inquire">Inquire</button>
+            <button class="quote">Email Quote</button>
           </div>
         </div>
       </div>
-    </section>
-  </main>
+    `
+  })
+}
 
-<footer>
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <a class="brand" href="index.html"><span class="brand-mark">Y</span>Yuanshou Digital</a>
-          <p style="margin-top:16px" data-i18n="footer_intro"></p>
-        </div>
-        <div>
-          <h3 data-i18n="footer_links"></h3>
-          <ul>
-            <li><a href="index.html" data-i18n="navHome"></a></li>
-            <li><a href="products.html" data-i18n="navProducts"></a></li>
-            <li><a href="about.html" data-i18n="navAbout"></a></li>
-            <li><a href="contact.html" data-i18n="navContact"></a></li>
-          </ul>
-        </div>
-        <div>
-          <h3 data-i18n="footer_contact"></h3>
-          <ul>
-            <li>Shenzhen Yuanshou Digital Co., Ltd.</li>
-            <li data-i18n="footer_location"></li>
-            <li><a href="mailto:huangjian@yuanshoutrade.cn">huangjian@yuanshoutrade.cn</a></li>
-            <li><a href="mailto:jsjbindu276@gmail.com">jsjbindu276@gmail.com</a></li>
-            <li><a href="https://wa.me/8613418774716" target="_blank" rel="noopener noreferrer">WhatsApp / WeChat: +86 134 1877 4716</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="copyright">
-        <span>© 2026 Shenzhen Yuanshou Digital Co., Ltd.</span>
-        <span data-i18n="footer_note"></span>
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    (function () {
-      var STORAGE_KEYS = ['yuanshou-site-language', 'siteLang'];
-      var UI_TEXT = {"en": {"title": "Products | Yuanshou Digital", "navHome": "Home", "navProducts": "Products", "navAbout": "About Us", "navContact": "Contact", "footerIntro": "Shenzhen Yuanshou Digital Co., Ltd. supports global buyers with 3C accessories, smart-device peripherals and sourcing coordination.", "footerLinks": "Quick Links", "footerContact": "Contact", "footerLocation": "Shenzhen, China", "footerNote": "Product images and specifications are subject to confirmed samples and supplier data.", "heroEyebrow": "Product Catalog", "heroTitle": "Products & Sourcing Support", "heroLead": "Search by model, SKU, material, feature or category. Exact compatibility, materials, packaging and customization are confirmed before quotation.", "ctaInquiry": "Send Inquiry", "ctaHome": "Back to Home", "searchPlaceholder": "Search model, SKU, material or feature...", "allCategories": "All", "models": "models", "emptyTitle": "No matching products", "emptyDesc": "Try another keyword or category, or send your product list for manual quotation.", "sampleTitle": "Samples and trial orders are supported", "sampleDesc": "Send models, quantities, packaging requirements, customization needs and target market. Sample evaluation and small trial orders can be discussed.", "sendRequirements": "Send Requirements", "requestSample": "Request Sample", "inquire": "Inquire", "emailQuote": "Email Quote", "material": "Material", "origin": "Origin", "moq": "MOQ", "dataErrorTitle": "Product data could not be loaded.", "lastUpdatedLabel": "Catalog updated: {date}", "updatedLabel": "Updated: {date}", "newArrival": "NEW"}, "zh": {"title": "产品中心 | 元狩数码", "navHome": "首页", "navProducts": "产品", "navAbout": "关于我们", "navContact": "联系我们", "footerIntro": "深圳市元狩数码有限公司为全球买家提供3C配件、智能设备外设及采购协调服务。", "footerLinks": "快速导航", "footerContact": "联系方式", "footerLocation": "中国深圳", "footerNote": "产品图片及参数以确认样品和供应商资料为准。", "heroEyebrow": "产品目录", "heroTitle": "产品与采购配套", "heroLead": "可按型号、货号、材质、卖点或品类搜索。具体适配、材质、包装和定制需求在报价前确认。", "ctaInquiry": "发送询盘", "ctaHome": "返回首页", "searchPlaceholder": "搜索型号、货号、材质或卖点…", "allCategories": "全部", "models": "款产品", "emptyTitle": "没有找到匹配产品", "emptyDesc": "请更换关键词或分类，也可以直接发送产品清单获取人工报价。", "sampleTitle": "支持样品评估和小单试单", "sampleDesc": "请提供型号、数量、包装要求、定制需求和目标市场，可沟通样品评估及小批量试单。", "sendRequirements": "提交需求", "requestSample": "申请样品", "inquire": "立即询盘", "emailQuote": "邮件报价", "material": "材质", "origin": "产地", "moq": "起订量", "dataErrorTitle": "产品数据加载失败。", "lastUpdatedLabel": "产品目录更新于：{date}", "updatedLabel": "更新日期：{date}", "newArrival": "新品"}};
-      var DB_URL = 'product-db.json';
-      var state = { lang: 'en', category: 'all', query: '', db: null };
-
-      function getLang() {
-        var q = new URLSearchParams(location.search).get('lang');
-        if (q === 'zh' || q === 'en') return q;
-        try {
-          for (var i = 0; i < STORAGE_KEYS.length; i++) {
-            var saved = localStorage.getItem(STORAGE_KEYS[i]);
-            if (saved === 'zh' || saved === 'en') return saved;
-          }
-        } catch (e) {}
-        return (navigator.language || 'en').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en';
-      }
-      function saveLang(lang) { try { STORAGE_KEYS.forEach(function (k) { localStorage.setItem(k, lang); }); } catch (e) {} }
-      function t(value) {
-        if (value && typeof value === 'object') return value[state.lang] || value.en || value.zh || '';
-        return value == null ? '' : String(value);
-      }
-      function localized(p, key) {
-        var value = p[key];
-        if (value && typeof value === 'object') return t(value);
-        var zh = p[key + 'Zh'];
-        var en = p[key + 'En'];
-        if (state.lang === 'zh') return zh || en || value || '';
-        return en || zh || value || '';
-      }
-      function esc(value) {
-        return String(value == null ? '' : value).replace(/[&<>"']/g, function (c) {
-          return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c];
-        });
-      }
-      function norm(value) { return String(value || '').toLowerCase().trim(); }
-
-      function formatDate(value) {
-        if (!value) return '';
-        var date = new Date(String(value).length === 10 ? value + 'T00:00:00' : value);
-        if (isNaN(date.getTime())) return esc(value);
-        return date.toLocaleDateString(state.lang === 'zh' ? 'zh-CN' : 'en-US', { year:'numeric', month:'short', day:'numeric' });
-      }
-      function isNewArrival(value) {
-        if (!value) return false;
-        var date = new Date(String(value).length === 10 ? value + 'T00:00:00' : value);
-        if (isNaN(date.getTime())) return false;
-        var days = (Date.now() - date.getTime()) / 86400000;
-        return days >= -1 && days <= 45;
-      }
-
-      function imageUrl(file) {
-        var base = state.db && state.db.meta && state.db.meta.imageBase ? state.db.meta.imageBase : 'images/';
-        if (/^(https?:|data:|\/)/.test(file)) return file;
-        file = String(file).replace(/^images\//, '');
-        return base + file;
-      }
-      function categoryKey(p) { return p.categoryId || p.categoryEn || p.categoryZh || 'other'; }
-      function categoryName(p) {
-        if (p.category && typeof p.category === 'object') return t(p.category);
-        return { en: p.categoryEn || 'Other', zh: p.categoryZh || '其他' };
-      }
-      function iconSvg() {
-        return '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="18" width="40" height="30" rx="6"/><path d="M22 18v-5h20v5"/><path d="M22 32h20M22 39h12"/></svg>';
-      }
-
-      function applyStatic() {
-        var dict = UI_TEXT[state.lang];
-        document.documentElement.lang = state.lang === 'zh' ? 'zh-CN' : 'en';
-        document.documentElement.dataset.lang = state.lang;
-        document.title = dict.title;
-        document.querySelectorAll('[data-i18n]').forEach(function (el) {
-          var key = el.getAttribute('data-i18n');
-          if (dict[key] !== undefined) el.textContent = dict[key];
-        });
-        document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
-          var key = el.getAttribute('data-i18n-placeholder');
-          if (dict[key] !== undefined) el.placeholder = dict[key];
-        });
-        var btn = document.getElementById('langBtn');
-        if (btn) {
-          btn.textContent = state.lang === 'en' ? '中文' : 'EN';
-          btn.setAttribute('aria-label', state.lang === 'en' ? 'Switch to Chinese' : 'Switch to English');
-        }
-      }
-
-      function getGroups() {
-        var map = new Map();
-        (state.db.products || []).forEach(function (p) {
-          var key = categoryKey(p);
-          if (!map.has(key)) map.set(key, { key: key, name: categoryName(p), items: [] });
-          map.get(key).items.push(p);
-        });
-        return Array.from(map.values());
-      }
-
-      function renderFilters(groups) {
-        var row = document.getElementById('filterRow');
-        var all = UI_TEXT[state.lang].allCategories;
-        var buttons = [{ key: 'all', name: all }].concat(groups.map(function (g) { return { key: g.key, name: t(g.name) }; }));
-        row.innerHTML = buttons.map(function (b) {
-          return '<button type="button" class="chip' + (state.category === b.key ? ' active' : '') + '" data-cat="' + esc(b.key) + '">' + esc(b.name) + '</button>';
-        }).join('');
-      }
-
-      function matches(p, query) {
-        if (state.category !== 'all' && categoryKey(p) !== state.category) return false;
-        if (!query) return true;
-        var hay = [
-          p.sku, p.categoryZh, p.categoryEn,
-          p.titleZh, p.titleEn, p.summaryZh, p.summaryEn,
-          p.material && p.material.zh, p.material && p.material.en,
-          p.origin && p.origin.zh, p.origin && p.origin.en,
-          p.moq && p.moq.zh, p.moq && p.moq.en,
-          (p.featuresZh || []).join(' '), (p.featuresEn || []).join(' ')
-        ].join(' ').toLowerCase();
-        return hay.indexOf(query) !== -1;
-      }
-
-      function attrLine(label, value) {
-        var v = t(value);
-        if (!v) return '';
-        return '<div class="attr-line"><strong>' + esc(label) + '</strong><span>' + esc(v) + '</span></div>';
-      }
-
-      function card(p) {
-        var title = localized(p, 'title');
-        var summary = localized(p, 'summary');
-        var features = [];
-        if (Array.isArray(p.features)) features = p.features;
-        else if (p.features && typeof p.features === 'object') features = p.features[state.lang] || p.features.en || p.features.zh || [];
-        else if (state.lang === 'zh') features = p.featuresZh || p.featuresEn || [];
-        else features = p.featuresEn || p.featuresZh || [];
-        var images = Array.isArray(p.images) ? p.images : [];
-        var media = images.length
-          ? '<img src="' + esc(imageUrl(images[0])) + '" alt="' + esc(title) + '" loading="lazy" onerror="this.style.display=\'none\';this.parentElement.classList.add(\'has-error\')">'
-          : '';
-        var attrs = [
-          attrLine(UI_TEXT[state.lang].material, p.material),
-          attrLine(UI_TEXT[state.lang].origin, p.origin),
-          attrLine(UI_TEXT[state.lang].moq, p.moq)
-        ].join('');
-        var featureHtml = features.length
-          ? '<ul class="product-features">' + features.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>'
-          : '';
-        return '<article class="product-card">' +
-          '<div class="product-media' + (images.length ? '' : ' is-empty') + '">' +
-            media + '<div class="media-fallback">' + iconSvg() + '</div>' +
-            '<span class="media-badge">' + esc(t(categoryName(p))) + '</span>' +
-          '</div>' +
-          '<div class="product-body">' +
-            '<div class="product-meta-line">' +
-              (p.sku ? '<p class="product-sku">' + esc(p.sku) + '</p>' : '') +
-              (isNewArrival(p.updatedAt) ? '<span class="new-badge">' + esc(UI_TEXT[state.lang].newArrival) + '</span>' : '') +
-            '</div>' +
-            (p.updatedAt ? '<p class="product-date">' + esc(UI_TEXT[state.lang].updatedLabel.replace('{date}', formatDate(p.updatedAt))) + '</p>' : '') +
-            '<h3>' + esc(title) + '</h3>' +
-            (summary ? '<p>' + esc(summary) + '</p>' : '') +
-            (attrs ? '<div class="product-attrs">' + attrs + '</div>' : '') +
-            featureHtml +
-            '<div class="product-actions">' +
-              '<a class="btn btn-primary" href="contact.html?subject=' + encodeURIComponent('Product Inquiry: ' + title) + '">' + esc(UI_TEXT[state.lang].inquire) + '</a>' +
-              '<a class="btn btn-ghost" href="mailto:huangjian@yuanshoutrade.cn?subject=' + encodeURIComponent('Quotation Request: ' + title) + '">' + esc(UI_TEXT[state.lang].emailQuote) + '</a>' +
-            '</div>' +
-          '</div>' +
-        '</article>';
-      }
-
-      function renderProducts() {
-        var root = document.getElementById('catalogRoot');
-        var empty = document.getElementById('emptyState');
-        var query = norm(state.query);
-        var groups = getGroups();
-        var total = 0;
-        var html = '';
-        groups.forEach(function (g) {
-          var items = g.items.filter(function (p) { return matches(p, query); });
-          if (!items.length) return;
-          total += items.length;
-          html += '<section class="category-block">' +
-            '<div class="category-head"><h2>' + esc(t(g.name)) + '</h2>' +
-            '<span class="category-count">' + items.length + ' ' + esc(UI_TEXT[state.lang].models) + '</span></div>' +
-            '<div class="catalog-grid">' + items.map(card).join('') + '</div>' +
-          '</section>';
-        });
-        root.innerHTML = html;
-        empty.classList.toggle('show', total === 0);
-      }
-
-      function renderAll() {
-        applyStatic();
-        var lastEl = document.getElementById('lastUpdatedLine');
-        if (lastEl && state.db && state.db.meta && state.db.meta.lastUpdated) {
-          lastEl.innerHTML = esc(UI_TEXT[state.lang].lastUpdatedLabel.replace('{date}', formatDate(state.db.meta.lastUpdated)));
-        }
-        if (!state.db) return;
-        var groups = getGroups();
-        if (state.category !== 'all' && !groups.some(function (g) { return g.key === state.category; })) state.category = 'all';
-        renderFilters(groups);
-        renderProducts();
-      }
-
-      function showLoadError(error) {
-        var box = document.getElementById('dataError');
-        box.classList.add('show');
-        box.innerHTML = '<strong>' + esc(UI_TEXT[state.lang].dataErrorTitle) + '</strong><br>' +
-          esc(error && error.message ? error.message : error) +
-          '<br><br>请确认 product-db.json 已上传到仓库根目录，且通过 GitHub Pages 或本地 HTTP 服务访问。直接双击 HTML 打开时，浏览器可能禁止读取 JSON。';
-      }
-
-      state.lang = getLang();
-      applyStatic();
-
-      var langBtn = document.getElementById('langBtn');
-      if (langBtn) langBtn.addEventListener('click', function () {
-        state.lang = state.lang === 'en' ? 'zh' : 'en';
-        saveLang(state.lang);
-        renderAll();
-      });
-      document.getElementById('filterRow').addEventListener('click', function (e) {
-        var btn = e.target.closest('[data-cat]');
-        if (!btn) return;
-        state.category = btn.getAttribute('data-cat');
-        renderFilters(getGroups());
-        renderProducts();
-      });
-      document.getElementById('productSearch').addEventListener('input', function (e) {
-        state.query = e.target.value;
-        renderProducts();
-      });
-
-      fetch(DB_URL, { cache: 'no-store' })
-        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-        .then(function (db) { state.db = db; renderAll(); })
-        .catch(showLoadError);
-    })();
-  </script>
-
+loadData();
+</script>
 </body>
 </html>
