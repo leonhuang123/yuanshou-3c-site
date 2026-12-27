@@ -4,13 +4,19 @@
     "imageBase": "images/",
     "note": "Images are stored under images/. Each image path is relative to the images folder. Random filenames are allowed.",
     "lastUpdated": "2026-12-27",
-    "generatedAt": "2026-12-27T05:33:42.293Z",
+    "generatedAt": "2026-12-27T06:39:57.383Z",
     "releaseNotes": "",
     "changeLog": [
       {
         "date": "2026-12-26",
         "action": "initialized",
         "note": "初始产品目录：AI 智能眼镜与手机配件示例资料。"
+      },
+      {
+        "date": "2026-12-27",
+        "sku": "GL-001",
+        "action": "updated",
+        "note": "常规更新"
       },
       {
         "date": "2026-12-27",
@@ -45,7 +51,7 @@
       "desc_en": "Smart glasses that see, hear, and think with you. Equipped with an 8MP HD camera, AI voice assistant, real-time translation, and open-ear dual speakers — all in a classic 40g D-frame you can wear every day. WiFi 6 & BLE 5.4 for fast wireless transfer to your phone. Eco-friendly materials, 290mAh battery keeps 92%–95% capacity after 500 cycles. Package includes: glasses, Type-C charging cable, user manual.",
       "internal_note": "",
       "createdAt": "2026-12-26",
-      "updatedAt": "2026-12-27T05:33:42.293Z"
+      "updatedAt": "2026-12-27T06:39:57.383Z"
     },
     {
       "sku": "PC-001",
